@@ -31,6 +31,7 @@ namespace AprilsDayAtFools
             nn.HealthColor = Pigments.Red;
             nn.AddUnitType("FemaleID");
             nn.AddUnitType("FemaleLooking");
+            nn.AddUnitType("Sandwich_Gore");
             nn.UsesBasicAbility = true;
             //slap
             nn.UsesAllAbilities = false;

@@ -221,6 +221,9 @@ namespace AprilsDayAtFools
             Class1.PCall(HumanAlgorithmHandler.Setup);
             Class1.PCall(Sirenhead.Add);
 
+            Class1.PCall(TargetRandomIfMissDamage.Setup);
+            Class1.PCall(IgnoreStatusFieldHook.Setup);
+
             Logger.LogInfo("day At Foolss");
 
 

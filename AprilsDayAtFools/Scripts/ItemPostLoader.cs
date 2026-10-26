@@ -24,6 +24,14 @@ namespace AprilsDayAtFools
                 {
                     if (MarchCheck.IsMarch || LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(item.Key.itemID)) AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
                 }
+                if (item.Key.achievementID.Contains("Nobody") || item.Key.achievementID.Contains("Katalixi"))
+                {
+                    if (AbyssCheck.IsAbyss || LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(item.Key.itemID)) AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
+                }
+                if (item.Key.achievementID.Contains("Deathmatch"))
+                {
+                    if (AbyssCheck.IsDeathmatch || LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(item.Key.itemID)) AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
+                }
                 else
                 {
                     AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
