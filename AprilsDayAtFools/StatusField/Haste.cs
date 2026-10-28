@@ -17,7 +17,7 @@ namespace AprilsDayAtFools
             StatusEffectInfoSO HasteInfo = ScriptableObject.CreateInstance<StatusEffectInfoSO>();
             HasteInfo.icon = ResourceLoader.LoadSprite("Haste.png");
             HasteInfo._statusName = "Haste";
-            HasteInfo._description = "On enemies: Give this enemy an extra action per turn. Decreases by 1 at the start of each round.\nOn Party Members: On performing an ability, refresh this party member and decrease Haste by 1.";
+            HasteInfo._description = "This unit can perform an extra action each round. Decreases by 1 at the start of each round.";
             HasteInfo._applied_SE_Event = "event:/Lunacy/Misc/Haste";
             HasteInfo._removed_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Focused_ID.ToString()]._EffectInfo.RemovedSoundEvent;
             HasteInfo._updated_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Focused_ID.ToString()]._EffectInfo.UpdatedSoundEvent;
