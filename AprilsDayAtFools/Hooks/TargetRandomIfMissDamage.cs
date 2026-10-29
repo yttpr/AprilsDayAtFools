@@ -8,7 +8,7 @@ namespace AprilsDayAtFools
 {
     public static class TargetRandomIfMissDamage
     {
-        public static string Item;
+        public static string Item => "WHAT. WHAT??!";
 
         public static void Setup()
         {

@@ -46,8 +46,8 @@ namespace AprilsDayAtFools
             {
                 try
                 {
-                    IDetour idetour3 = (IDetour)new Hook((MethodBase)type.GetMethod("OnTriggerAttached", ~BindingFlags.Default), typeof(IgnoreStatusFieldHook).GetMethod(nameof(FieldDoNothing), ~BindingFlags.Default));
-                    IDetour idetour4 = (IDetour)new Hook((MethodBase)type.GetMethod("OnTriggerDettached", ~BindingFlags.Default), typeof(IgnoreStatusFieldHook).GetMethod(nameof(FieldDoNothing), ~BindingFlags.Default));
+                    IDetour idetour3 = new Hook(type.GetMethod("OnTriggerAttached", ~BindingFlags.Default), typeof(IgnoreStatusFieldHook).GetMethod(nameof(FieldDoNothing), ~BindingFlags.Default));
+                    IDetour idetour4 = new Hook(type.GetMethod("OnTriggerDettached", ~BindingFlags.Default), typeof(IgnoreStatusFieldHook).GetMethod(nameof(FieldDoNothing), ~BindingFlags.Default));
                 }
                 catch (Exception ex)
                 {
@@ -74,9 +74,9 @@ namespace AprilsDayAtFools
             orig(self, holder, effector);
         }
 
-        public static void FieldDoNothing(Action<FieldEffect_SO, FieldEffect_Holder, IStatusEffector> orig, FieldEffect_SO self, FieldEffect_Holder holder, IStatusEffector effector)
+        public static void FieldDoNothing(Action<FieldEffect_SO, FieldEffect_Holder, IUnit> orig, FieldEffect_SO self, FieldEffect_Holder holder, IUnit effector)
         {
-            if (effector is IUnit iunit && CheckCondition(iunit))
+            if (CheckCondition(effector))
                 return;
             orig(self, holder, effector);
         }

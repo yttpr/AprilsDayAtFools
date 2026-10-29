@@ -99,7 +99,7 @@ namespace AprilsDayAtFools
             if (modifiedValue >= self.CurrentHealth) modifiedValue = self.CurrentHealth - 1;
             if (killer != null && !killer.Equals(null))
             {
-                CombatManager.Instance.ProcessImmediateAction(new UnitDamagedImmediateAction(modifiedValue, killer.IsUnitCharacter));
+                CombatManager.Instance.ProcessImmediateAction(new UnitDamagedImmediateAction(modifiedValue, killer.IsUnitCharacter, self.IsUnitCharacter));
             }
 
             int num3 = Mathf.Max(self.CurrentHealth - modifiedValue, 0);
@@ -155,7 +155,7 @@ namespace AprilsDayAtFools
             if (modifiedValue >= self.CurrentHealth) modifiedValue = self.CurrentHealth - 1;
             if (killer != null && !killer.Equals(null))
             {
-                CombatManager.Instance.ProcessImmediateAction(new UnitDamagedImmediateAction(modifiedValue, killer.IsUnitCharacter));
+                CombatManager.Instance.ProcessImmediateAction(new UnitDamagedImmediateAction(modifiedValue, killer.IsUnitCharacter, self.IsUnitCharacter));
             }
 
             int num3 = Mathf.Max(self.CurrentHealth - modifiedValue, 0);
