@@ -32,6 +32,10 @@ namespace AprilsDayAtFools
                 {
                     if (AbyssCheck.IsDeathmatch || LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(item.Key.itemID)) AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
                 }
+                else if (item.Key.achievementID.Contains("Doula"))
+                {
+                    if (DoulaCheck.IsDoula || LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(item.Key.itemID)) AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
+                }
                 else
                 {
                     AprilsDayAtFools.Items.AddItemData(item.Key, item.Value);
