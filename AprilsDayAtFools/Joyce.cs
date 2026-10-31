@@ -74,6 +74,7 @@ namespace AprilsDayAtFools
             Class1.PCall(AnimatedIntentsHandler.Setup);
             Class1.PCall(NeedlesHandler.Setup);
             Class1.PCall(InfiniteCostHandler.Setup);
+            Class1.PCall(MenuBlocker.Setup);
 
             Class1.PCall(Anesthetics.Add);
             Class1.PCall(Power.Add);
