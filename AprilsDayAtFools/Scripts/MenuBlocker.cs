@@ -24,7 +24,7 @@ namespace AprilsDayAtFools
             IDetour issecret = new Hook(typeof(SelectableCharacterData).GetProperty(nameof(SelectableCharacterData.IsSecret), ~BindingFlags.Default).GetGetMethod(), typeof(MenuBlocker).GetMethod(nameof(Get_IsSecret), ~BindingFlags.Default));
         }
 
-        public static bool Get_HasCharacter(SelectableCharacterData self)
+        public static bool Get_HasCharacter(Func<SelectableCharacterData, bool> orig, SelectableCharacterData self)
         {
             try
             {
@@ -38,9 +38,9 @@ namespace AprilsDayAtFools
             {
                 Debug.LogError(ex);
             }
-            return self.HasCharacter;
+            return orig(self);
         }
-        public static bool Get_IsSecret(SelectableCharacterData self)
+        public static bool Get_IsSecret(Func<SelectableCharacterData, bool> orig, SelectableCharacterData self)
         {
             try
             {
@@ -51,7 +51,7 @@ namespace AprilsDayAtFools
             {
                 Debug.LogError(ex);
             }
-            return self.HasCharacter;
+            return orig(self);
         }
     }
 }
