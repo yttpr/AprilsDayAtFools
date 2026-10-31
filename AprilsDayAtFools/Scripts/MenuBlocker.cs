@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Reflection;
 using System.Linq;
+using UnityEngine;
 
 namespace AprilsDayAtFools
 {
@@ -25,17 +26,31 @@ namespace AprilsDayAtFools
 
         public static bool Get_HasCharacter(SelectableCharacterData self)
         {
-            if (BlockList.Contains(self.CharacterName)) return false;
-            if (UnlockList.Keys.Contains(self.CharacterName))
+            try
             {
-                return LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(UnlockList[self.CharacterName]);
+                if (BlockList.Contains(self.CharacterName)) return false;
+                if (UnlockList.Keys.Contains(self.CharacterName))
+                {
+                    return LoadedDBsHandler.InfoHolder.Game.IsItemUnlocked(UnlockList[self.CharacterName]);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(ex);
             }
             return self.HasCharacter;
         }
         public static bool Get_IsSecret(SelectableCharacterData self)
         {
-            if (BlockList.Contains(self.CharacterName)) return true;
-            if (UnlockList.Keys.Contains(self.CharacterName)) return true;
+            try
+            {
+                if (BlockList.Contains(self.CharacterName)) return true;
+                if (UnlockList.Keys.Contains(self.CharacterName)) return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError(ex);
+            }
             return self.HasCharacter;
         }
     }
