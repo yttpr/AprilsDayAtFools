@@ -55,13 +55,13 @@ namespace AprilsDayAtFools
             solitude.AddPassiveToGlossary("Solitude", "Fire does not decrease on this unit's position.\nThis unit is immune to Fire damage.");
             moon.AddPassive(solitude);
 
-            FireDamageByStoredValueBlockedByFieldCascadeEffect isolDmg = ScriptableObject.CreateInstance<FireDamageByStoredValueBlockedByFieldCascadeEffect>();
+            FireDamageByStoredValueEffect isolDmg = ScriptableObject.CreateInstance<FireDamageByStoredValueEffect>();
             isolDmg._increaseDamage = false;
             isolDmg.m_unitStoredDataID = IDs.Isolation;
-            isolDmg._Field = StatusField.OnFire;
-            isolDmg._cascadeDecrease = 50;
-            isolDmg._decreaseAsPercentage = true;
-            isolDmg._cascadeIsIndirect = true;
+            //isolDmg._Field = StatusField.OnFire;
+            //isolDmg._cascadeDecrease = 50;
+            //isolDmg._decreaseAsPercentage = true;
+            //isolDmg._cascadeIsIndirect = true;
             CasterStoredValueChangeEffect isolDown = ScriptableObject.CreateInstance<CasterStoredValueChangeEffect>();
             isolDown._increase = true;
             isolDown.m_unitStoredDataID = IDs.Isolation;
@@ -70,7 +70,7 @@ namespace AprilsDayAtFools
             CasterStoreValueSetterEffect isolSet = ScriptableObject.CreateInstance<CasterStoreValueSetterEffect>();
             isolSet.m_unitStoredDataID = IDs.Isolation;
 
-            FireDamageByStoredValueEffect wallowDmg = ScriptableObject.CreateInstance<FireDamageByStoredValueEffect>();
+            DamageByStoredValueEffect wallowDmg = ScriptableObject.CreateInstance<DamageByStoredValueEffect>();
             wallowDmg._increaseDamage = false;
             wallowDmg.m_unitStoredDataID = IDs.Wallowing;
             CasterStoredValueChangeEffect wallowDown = ScriptableObject.CreateInstance<CasterStoredValueChangeEffect>();
@@ -87,18 +87,18 @@ namespace AprilsDayAtFools
             ApplyFireSlotEffect fire = ScriptableObject.CreateInstance<ApplyFireSlotEffect>();
 
             Ability isol1 = new Ability("Lingering Isolation", "Moon_Isolation_1_A");
-            isol1.Description = "Deal 10 direct Fire damage to the Opposing position and decrease this move's damage by 2, resetting if it would reach 0. The damage is entirely blocked by Fire and spreads indirectly to adjacent enemies.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
+            isol1.Description = "Deal 10 direct Fire damage to the Opposing position and decrease this move's damage by 2, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
             isol1.AbilitySprite = ResourceLoader.LoadSprite("ability_isolation.png");
             isol1.Cost = [Pigments.Red, Pigments.Yellow, Pigments.Yellow];
             isol1.Effects = new EffectInfo[5];
-            isol1.Effects[0] = Effects.GenerateEffect(isolDmg, 10, Targeting.GenerateSlotTarget([0, 1, 2, 3, 4, -1, -2, -3, -4], false));
+            isol1.Effects[0] = Effects.GenerateEffect(isolDmg, 10, Slots.Front);
             isol1.Effects[1] = Effects.GenerateEffect(isolDown, 2, null, ScriptableObject.CreateInstance<MoonLighterCondition>());
             isol1.Effects[2] = Effects.GenerateEffect(isolCap, 10);
             isol1.Effects[3] = Effects.GenerateEffect(isolSet, 0, null, BasicEffects.DidThat(true));
             isol1.Effects[4] = Effects.GenerateEffect(fire, 1, Slots.Self);
-            isol1.AddIntentsToTarget(Slots.Left, ["Swap_Left"]);
+            //isol1.AddIntentsToTarget(Slots.Left, ["Swap_Left"]);
             isol1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
-            isol1.AddIntentsToTarget(Slots.Right, ["Swap_Right"]);
+            //isol1.AddIntentsToTarget(Slots.Right, ["Swap_Right"]);
             isol1.AddIntentsToTarget(Slots.Self, ["Misc", "Field_Fire"]);
             isol1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Sear_1_A").visuals;
             isol1.AnimationTarget = Slots.Front;
@@ -106,7 +106,7 @@ namespace AprilsDayAtFools
 
             Ability isol2 = new Ability(isol1.ability, "Moon_Isolation_2_A", isol1.Cost);
             isol2.Name = "Embering Isolation";
-            isol2.Description = "Deal 13 direct Fire damage to the Opposing position and decrease this move's damage by 3, resetting if it would reach 0. The damage is entirely blocked by Fire and spreads indirectly to adjacent enemies.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
+            isol2.Description = "Deal 13 direct Fire damage to the Opposing position and decrease this move's damage by 3, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
             isol2.Effects[0].entryVariable = 13;
             isol2.Effects[1].entryVariable = 3;
             isol2.Effects[2].entryVariable = 13;
@@ -114,7 +114,7 @@ namespace AprilsDayAtFools
 
             Ability isol3 = new Ability(isol2.ability, "Moon_Isolation_3_A", isol1.Cost);
             isol3.Name = "Burning Isolation";
-            isol3.Description = "Deal 16 direct Fire damage to the Opposing position and decrease this move's damage by 4, resetting if it would reach 0. The damage is entirely blocked by Fire and spreads indirectly to adjacent enemies.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
+            isol3.Description = "Deal 16 direct Fire damage to the Opposing position and decrease this move's damage by 4, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
             isol3.Effects[0].entryVariable = 16;
             isol3.Effects[1].entryVariable = 4;
             isol3.Effects[2].entryVariable = 16;
@@ -122,7 +122,7 @@ namespace AprilsDayAtFools
 
             Ability isol4 = new Ability(isol3.ability, "Moon_Isolation_4_A", isol1.Cost);
             isol4.Name = "Scorched Isolation";
-            isol4.Description = "Deal 20 direct Fire damage to the Opposing position and decrease this move's damage by 5, resetting if it would reach 0. The damage is entirely blocked by Fire and spreads indirectly to adjacent enemies.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
+            isol4.Description = "Deal 20 direct Fire damage to the Opposing position and decrease this move's damage by 5, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
             isol4.Effects[0].entryVariable = 20;
             isol4.Effects[1].entryVariable = 5;
             isol4.Effects[2].entryVariable = 20;
@@ -162,7 +162,7 @@ namespace AprilsDayAtFools
             selfFront.firstTargetting = Slots.Front;
             selfFront.secondTargetting = Slots.Self;
             Ability wallow1 = new Ability("Wallowing in Tinders", "Moon_Wallow_1_A");
-            wallow1.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 8 direct Fire damage to all enemies in Fire and decrease this move's damage by 1, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
+            wallow1.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 8 damage to all enemies in Fire and decrease this move's damage by 1, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
             wallow1.AbilitySprite = ResourceLoader.LoadSprite("ability_wallowing.png");
             wallow1.Cost = [Pigments.Red, Pigments.Red, Pigments.Red];
             wallow1.Effects = new EffectInfo[5];
@@ -184,14 +184,14 @@ namespace AprilsDayAtFools
 
             Ability wallow2 = new Ability(wallow1.ability, "Moon_Wallow_2_A", wallow1.Cost);
             wallow2.Name = "Wallowing in Flames";
-            wallow2.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 10 direct Fire damage to all enemies in Fire and decrease this move's damage by 2, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
+            wallow2.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 10 damage to all enemies in Fire and decrease this move's damage by 2, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
             wallow2.Effects[1].entryVariable = 10;
             wallow2.Effects[2].entryVariable = 2;
             wallow2.Effects[3].entryVariable = 10;
 
             Ability wallow3 = new Ability(wallow2.ability, "Moon_Wallow_3_A", wallow1.Cost);
             wallow3.Name = "Wallowing in Wildfires";
-            wallow3.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 12 direct Fire damage to all enemies in Fire and decrease this move's damage by 3, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
+            wallow3.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 12 damage to all enemies in Fire and decrease this move's damage by 3, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
             wallow3.Effects[1].entryVariable = 12;
             wallow3.Effects[2].entryVariable = 3;
             wallow3.Effects[3].entryVariable = 12;
@@ -200,7 +200,7 @@ namespace AprilsDayAtFools
 
             Ability wallow4 = new Ability(wallow3.ability, "Moon_Wallow_4_A", wallow1.Cost);
             wallow4.Name = "Wallowing in Firebombings";
-            wallow4.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 14 direct Fire damage to all enemies in Fire and decrease this move's damage by 4, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
+            wallow4.Description = "Inflict 2 Fire to the Opposing enemy.\nDeal 14 damage to all enemies in Fire and decrease this move's damage by 4, resetting if it would reach 0.\nThis move's damage decreases by 1 on turn end and on taking any damage.";
             wallow4.Effects[1].entryVariable = 14;
             wallow4.Effects[2].entryVariable = 4;
             wallow4.Effects[3].entryVariable = 14;
