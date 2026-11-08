@@ -10,7 +10,7 @@ namespace AprilsDayAtFools
     {
         public override bool MeetCondition(IEffectorChecks effector, object args)
         {
-            if (args is DamageReceivedValueChangeException damage)
+            if (args is DamageReceivedValueChangeException damage && damage.damageTypeID == CombatType_GameIDs.Dmg_Pigment.ToString())
             {
                 foreach (TargetSlotInfo target in Slots.Front.GetTargets(CombatManager.Instance._stats.combatSlots, effector.SlotID, effector.IsUnitCharacter))
                 {
