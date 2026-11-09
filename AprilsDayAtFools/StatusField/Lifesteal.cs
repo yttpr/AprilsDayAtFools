@@ -89,7 +89,7 @@ namespace AprilsDayAtFools
         }
         public override void OnEventCall_02(FieldEffect_Holder holder, object sender, object args)
         {
-            (sender as IUnit).Heal((int)Math.Ceiling((args as IntegerReference).value / 2f), sender as IUnit, true, Lifesteal.HealType);
+            (sender as IUnit).Heal((int)Math.Ceiling((args as IntegerReference).value / 2f), null, true, Lifesteal.HealType);
         }
     }
     public class ApplyLifestealSlotEffect : FieldEffect_Apply_Effect
