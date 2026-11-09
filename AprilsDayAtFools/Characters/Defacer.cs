@@ -209,7 +209,7 @@ namespace AprilsDayAtFools
 
             Ability growth = new Ability("Growth Solution", "GrowthSolution_A");
             growth.Description = "If the Right position is empty, attempt to spawn a level 1 permenant copy of the Left ally with 1 health and Cursed.";
-            growth.Cost = [Pigments.Yellow, Pigments.Blue, Pigments.Purple];
+            growth.Cost = [Pigments.Yellow, Pigments.Blue, Pigments.Red, Pigments.Purple];
             growth.AbilitySprite = ResourceLoader.LoadSprite("ability_growthsolution.png");
             growth.Effects = [
                 Effects.GenerateEffect(ScriptableObject.CreateInstance<GrowthSolutionEffect>()),
