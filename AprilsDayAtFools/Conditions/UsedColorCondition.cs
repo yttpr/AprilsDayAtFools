@@ -12,7 +12,12 @@ namespace AprilsDayAtFools
         public override bool MeetCondition(IUnit caster, EffectInfo[] effects, int currentIndex)
         {
             if (mana == null) return false;
-            return Should == PigmentUsedCollector.lastUsed.Contains(mana);
+            bool contains = false;
+            foreach (ManaColorSO pigment in PigmentUsedCollector.lastUsed)
+            {
+                if (pigment.SharesPigmentColor(mana)) contains = true;
+            }
+            return Should == contains;
         }
         public static UsedColorCondition Create(ManaColorSO Mana, bool ShouldHave)
         {
