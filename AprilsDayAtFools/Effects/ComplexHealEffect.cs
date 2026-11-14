@@ -19,6 +19,8 @@ namespace AprilsDayAtFools
             List<ManaColorSO> usedmana = [.. PigmentUsedCollector.lastUsed];
             usedmana.Reverse();
 
+            if (caster.SlotID == 0) usedmana.RemoveAt(0);
+
             for (int i = 0; targets != null && i < usedmana.Count && i < targets.Length; i++)
             {
                 if (usedmana[i].SharesPigmentColor(_pigment))
