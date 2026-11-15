@@ -10,9 +10,9 @@ namespace AprilsDayAtFools
         {
             int amount = 0;
             foreach (CombatSlot slot in stats.combatSlots.CharacterSlots)
-                if (slot.ContainsFieldEffect(StatusField_GameIDs.OnFire_ID.ToString())) amount++;
+                amount += slot.GetFieldAmount(StatusField_GameIDs.OnFire_ID.ToString(), true);
             foreach (CombatSlot slot in stats.combatSlots.EnemySlots)
-                if (slot.ContainsFieldEffect(StatusField_GameIDs.OnFire_ID.ToString())) amount++;
+                amount += slot.GetFieldAmount(StatusField_GameIDs.OnFire_ID.ToString(), true);
 
             return base.PerformEffect(stats, caster, targets, areTargetSlots, entryVariable * amount, out exitAmount);
         }
