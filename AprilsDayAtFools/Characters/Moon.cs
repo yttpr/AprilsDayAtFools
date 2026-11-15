@@ -55,7 +55,7 @@ namespace AprilsDayAtFools
             solitude.AddPassiveToGlossary("Solitude", "Fire does not decrease on this unit's position.\nThis unit is immune to Fire damage.");
             moon.AddPassive(solitude);
 
-            FireDamageByStoredValueEffect isolDmg = ScriptableObject.CreateInstance<FireDamageByStoredValueEffect>();
+            DamageByStoredValueEffect isolDmg = ScriptableObject.CreateInstance<DamageByStoredValueEffect>();
             isolDmg._increaseDamage = false;
             isolDmg.m_unitStoredDataID = IDs.Isolation;
             //isolDmg._Field = StatusField.OnFire;
@@ -90,23 +90,23 @@ namespace AprilsDayAtFools
 
             ApplyFireSlotEffect fire = ScriptableObject.CreateInstance<ApplyFireSlotEffect>();
 
-            Ability isol1 = new Ability("Lingering Isolation", "Moon_Isolation_1_A");
-            //isol1.Description = "Deal 10 direct Fire damage to the Opposing position and decrease this move's damage by 2, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
-            isol1.Description = "Inflict 5 Fire distributed between the Left and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 2.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
+            Ability isol1 = new Ability("Lingering Isolation", "Moon_Isolation_1_A");//NEW REWORK NEEDED
+            isol1.Description = "Deal 10 damage to the Opposing position and decrease this move's damage by 2, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nGain 3 Fire.";
+            //isol1.Description = "Inflict 5 Fire distributed between the Left and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 2.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
             isol1.AbilitySprite = ResourceLoader.LoadSprite("ability_isolation.png");
             isol1.Cost = [Pigments.Red, Pigments.Yellow, Pigments.Yellow];
-            //isol1.Effects = new EffectInfo[5];
-            //isol1.Effects[0] = Effects.GenerateEffect(isolDmg, 10, Slots.Front);
-            //isol1.Effects[1] = Effects.GenerateEffect(isolDown, 2, null, ScriptableObject.CreateInstance<MoonLighterCondition>());
-            //isol1.Effects[2] = Effects.GenerateEffect(isolCap, 10);
-            //isol1.Effects[3] = Effects.GenerateEffect(isolSet, 0, null, BasicEffects.DidThat(true));
-            //isol1.Effects[4] = Effects.GenerateEffect(fire, 1, Slots.Self);
+            isol1.Effects = new EffectInfo[5];
+            isol1.Effects[0] = Effects.GenerateEffect(isolDmg, 10, Slots.Front);
+            isol1.Effects[1] = Effects.GenerateEffect(isolDown, 2, null, ScriptableObject.CreateInstance<MoonLighterCondition>());
+            isol1.Effects[2] = Effects.GenerateEffect(isolCap, 10);
+            isol1.Effects[3] = Effects.GenerateEffect(isolSet, 0, null, BasicEffects.DidThat(true));
+            isol1.Effects[4] = Effects.GenerateEffect(fire, 3, Slots.Self);
             //isol1.AddIntentsToTarget(Slots.Left, ["Swap_Left"]);
-            //isol1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
+            isol1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             //isol1.AddIntentsToTarget(Slots.Right, ["Swap_Right"]);
-            //isol1.AddIntentsToTarget(Slots.Self, ["Misc", "Field_Fire"]);
-            //isol1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Sear_1_A").visuals;
-            isol1.Effects = new EffectInfo[7];
+            isol1.AddIntentsToTarget(Slots.Self, ["Misc", "Field_Fire"]);
+            isol1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Sear_1_A").visuals;
+            /*isol1.Effects = new EffectInfo[7];
             isol1.Effects[0] = Effects.GenerateEffect(isolFire, 5, Targeting.GenerateSlotTarget([-1, 0], false));
             isol1.Effects[1] = Effects.GenerateEffect(fire, 2, Slots.Self);
             isol1.Effects[2] = Effects.GenerateEffect(BasicEffects.GetVisuals("Sear_1_A", true, Slots.Front));
@@ -118,48 +118,48 @@ namespace AprilsDayAtFools
             isol1.AddIntentsToTarget(Slots.Self, ["Field_Fire"]);
             isol1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             isol1.AddIntentsToTarget(Slots.Self, ["Misc"]);
-            isol1.Visuals = null;
+            isol1.Visuals = null;*/
             isol1.AnimationTarget = Slots.Front;
             isol1.UnitStoreData = UnitStoreData.GetCustom_UnitStoreData(IDs.Isolation);
 
             Ability isol2 = new Ability(isol1.ability, "Moon_Isolation_2_A", isol1.Cost);
             isol2.Name = "Embering Isolation";
-            //isol2.Description = "Deal 13 direct Fire damage to the Opposing position and decrease this move's damage by 3, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
-            //isol2.Effects[0].entryVariable = 13;
-            //isol2.Effects[1].entryVariable = 3;
-            //isol2.Effects[2].entryVariable = 13;
-            //isol2.EffectIntents[1].intents[0] = "Damage_11_15";
-            isol2.Description = "Inflict 6 Fire distributed between the Left and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 3.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
+            isol2.Description = "Deal 13 damage to the Opposing position and decrease this move's damage by 3, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nGain 3 Fire.";
+            isol2.Effects[0].entryVariable = 13;
+            isol2.Effects[1].entryVariable = 3;
+            isol2.Effects[2].entryVariable = 13;
+            isol2.EffectIntents[1].intents[0] = "Damage_11_15";
+            /*isol2.Description = "Inflict 6 Fire distributed between the Left and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 3.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
             isol2.Effects[0].entryVariable = 6;
             isol2.Effects[4].entryVariable = 3;
             isol2.Effects[5].entryVariable = 6;
-            isol2.EffectIntents[2].intents[0] = "Damage_11_15";
+            isol2.EffectIntents[2].intents[0] = "Damage_11_15";*/
 
             Ability isol3 = new Ability(isol2.ability, "Moon_Isolation_3_A", isol1.Cost);
             isol3.Name = "Burning Isolation";
-            //isol3.Description = "Deal 16 direct Fire damage to the Opposing position and decrease this move's damage by 4, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
-            //isol3.Effects[0].entryVariable = 16;
-            //isol3.Effects[1].entryVariable = 4;
-            //isol3.Effects[2].entryVariable = 16;
-            //isol3.EffectIntents[1].intents[0] = "Damage_16_20";
-            isol3.Description = "Inflict 8 Fire distributed between the Left, Right, and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 4.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
+            isol3.Description = "Deal 16 damage to the Opposing position and decrease this move's damage by 4, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nGain 3 Fire.";
+            isol3.Effects[0].entryVariable = 16;
+            isol3.Effects[1].entryVariable = 4;
+            isol3.Effects[2].entryVariable = 16;
+            isol3.EffectIntents[1].intents[0] = "Damage_16_20";
+            /*isol3.Description = "Inflict 8 Fire distributed between the Left, Right, and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 4.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
             isol3.Effects[0].entryVariable = 8;
             isol3.Effects[0].targets = Slots.FrontLeftRight;
             isol3.Effects[4].entryVariable = 4;
             isol3.Effects[5].entryVariable = 8;
-            isol3.EffectIntents[0].targets = Slots.FrontLeftRight;
+            isol3.EffectIntents[0].targets = Slots.FrontLeftRight;*/
 
             Ability isol4 = new Ability(isol3.ability, "Moon_Isolation_4_A", isol1.Cost);
             isol4.Name = "Scorched Isolation";
-            //isol4.Description = "Deal 20 direct Fire damage to the Opposing position and decrease this move's damage by 5, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nInflict 1 Fire on this party member.";
-            //isol4.Effects[0].entryVariable = 20;
-            //isol4.Effects[1].entryVariable = 5;
-            //isol4.Effects[2].entryVariable = 20;
-            isol4.Description = "Inflict 9 Fire distributed between the Left, Right, and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 5.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
+            isol4.Description = "Deal 20 damage to the Opposing position and decrease this move's damage by 5, resetting if it would reach 0.\nThis move's damage decreases by 2 on turn end and on taking any damage.\nGain 3 Fire.";
+            isol4.Effects[0].entryVariable = 20;
+            isol4.Effects[1].entryVariable = 5;
+            isol4.Effects[2].entryVariable = 20;
+            /*isol4.Description = "Inflict 9 Fire distributed between the Left, Right, and Opposing enemy positions, then gain 2 Fire.\nDamage the Opposing enemy by the total amount of Fire on all positions, then decrease this move's Fire application on enemies by 5.\nThis move's Fire application on enemies decreases by 1 on turn end and on taking any damage.";
             isol4.Effects[0].entryVariable = 9;
             isol4.Effects[4].entryVariable = 5;
             isol4.Effects[5].entryVariable = 9;
-            isol4.EffectIntents[2].intents[0] = "Damage_16_20";
+            isol4.EffectIntents[2].intents[0] = "Damage_16_20";*/
 
             Ability light1 = new Ability("Little Lighter", "Moon_Light_1_A");
             light1.Description = "Inflict 1 Fire on this party member and 2 Fire on the Opposing enemy, then deal 4 direct Fire damage to them.\nRestore the values of \"Isolation\" and \"Wallowing\" to their bases; their values won't decrease at the end of this turn.";

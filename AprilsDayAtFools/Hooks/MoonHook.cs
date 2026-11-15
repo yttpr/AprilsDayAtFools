@@ -31,7 +31,7 @@ namespace AprilsDayAtFools
                         ability.ability.name == "Moon_Isolation_3_A" ||
                         ability.ability.name == "Moon_Isolation_4_A")
                     {
-                        unit.SimpleSetStoredValue(IDs.Isolation, unit.SimpleGetStoredValue(IDs.Isolation) + 1);
+                        unit.SimpleSetStoredValue(IDs.Isolation, unit.SimpleGetStoredValue(IDs.Isolation) + 2);
                         if (unit.SimpleGetStoredValue(IDs.Isolation) >= ability.ability.effects[0].entryVariable) unit.SimpleSetStoredValue(IDs.Isolation, 0);
                     }
                     if (ability.ability.name == "Moon_Wallow_1_A" ||
