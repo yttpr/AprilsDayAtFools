@@ -193,9 +193,7 @@ namespace AprilsDayAtFools
 
             Ability light4 = new Ability(light3.ability, "Moon_Light_4_A", light1.Cost);
             light4.Name = "Reckless Lighter";
-            light4.Description = "Inflict 1 Fire on this party member and 3 Fire on the Opposing enemy, then deal 8 direct Fire damage to them.\nRestore the values of \"Isolation\" and \"Wallowing\" to their bases; their values won't decrease at the end of this turn.";
-            light4.Effects[1].entryVariable = 3;
-            light4.Effects[2].entryVariable = 0;
+            light4.Description = "Inflict 1 Fire on this party member and 2-3 Fire on the Opposing enemy, then deal 8 direct Fire damage to them.\nRestore the values of \"Isolation\" and \"Wallowing\" to their bases; their values won't decrease at the end of this turn.";
             light4.Effects[3].entryVariable = 8;
 
             DoubleTargetting selfFront = ScriptableObject.CreateInstance<DoubleTargetting>();
