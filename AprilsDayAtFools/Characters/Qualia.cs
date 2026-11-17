@@ -48,7 +48,7 @@ namespace AprilsDayAtFools
             qualia.MenuCharacterIsSecret = true;
             qualia.MenuCharacterIgnoreRandom = false;
             qualia.SetMenuCharacterAsFullSupport();
-            qualia.AddPassives([inanimate, Passives.Withering]);
+            qualia.AddPassives([inanimate]);
 
             ImmediatePerformEffectPassive depiction = ScriptableObject.CreateInstance<ImmediatePerformEffectPassive>();
             depiction._passiveName = "Depiction";
