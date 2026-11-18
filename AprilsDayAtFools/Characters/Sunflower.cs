@@ -98,7 +98,7 @@ namespace AprilsDayAtFools
             refresh_mov.AlsoMovement = true;
 
             Ability void1 = new Ability("Nightmares of Loneliness", "Flower_Void_1_A");
-            void1.Description = "If the Left or Right allies have 2 or less Drowning, refresh their ability usage and double their Drowning, giving them 1 if they have none.\nOtherwise, convert all Drowning on them into Deep Water.";
+            void1.Description = "If the Left or Right allies have 2 or less Drowning, refresh their ability usage inflict 3 Drowning on them..\nOtherwise, convert all Drowning on them into Deep Water.";
             void1.AbilitySprite = ResourceLoader.LoadSprite("ability_void.png");
             void1.Cost = [Pigments.Blue, Pigments.Purple];
             void1.Effects = new EffectInfo[1];
@@ -109,17 +109,17 @@ namespace AprilsDayAtFools
 
             Ability void2 = new Ability(void1.ability, "Flower_Void_2_A", [Pigments.BluePurple, Pigments.Purple]);
             void2.Name = "Nightmares of Solitude";
-            void2.Description = "If the Left or Right allies have 3 or less Drowning, refresh their ability usage and double their Drowning, giving them 1 if they have none.\nOtherwise, convert all Drowning on them into Deep Water.";
+            void2.Description = "If the Left or Right allies have 3 or less Drowning, refresh their ability usage inflict 3 Drowning on them..\nOtherwise, convert all Drowning on them into Deep Water.";
             void2.Effects[0].entryVariable = 3;
 
             Ability void3 = new Ability(void2.ability, "Flower_Void_3_A", void2.Cost);
             void3.Name = "Nightmares of Emptiness";
-            void3.Description = "If the Left or Right allies have 3 or less Drowning, refresh their ability and swap usage and double their Drowning, giving them 1 if they have none.\nOtherwise, convert all Drowning on them into Deep Water.";
+            void3.Description = "If the Left or Right allies have 3 or less Drowning, refresh their ability and swap usage inflict 3 Drowning on them..\nOtherwise, convert all Drowning on them into Deep Water.";
             void3.Effects[0].effect = refresh_mov;
 
             Ability void4 = new Ability(void3.ability, "Flower_Void_4_A", [Pigments.BluePurple, Pigments.BluePurple]);
             void4.Name = "Nightmares of Void";
-            void4.Description = "If the Left or Right allies have 4 or less Drowning, refresh their ability and swap usage and double their Drowning, giving them 1 if they have none.\nOtherwise, convert all Drowning on them into Deep Water.";
+            void4.Description = "If the Left or Right allies have 4 or less Drowning, refresh their ability and swap usage inflict 3 Drowning on them..\nOtherwise, convert all Drowning on them into Deep Water.";
             void4.Effects[0].entryVariable = 4;
 
             CascadeHealPercentEffect hazeEffect = ScriptableObject.CreateInstance<CascadeHealPercentEffect>();

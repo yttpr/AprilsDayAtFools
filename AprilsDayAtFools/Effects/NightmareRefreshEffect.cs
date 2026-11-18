@@ -20,10 +20,11 @@ namespace AprilsDayAtFools
                         target.Unit.RefreshAbilityUse();
                         if (AlsoMovement) target.Unit.RestoreSwapUse();
 
-                        if (!target.Unit.ContainsStatusEffect(Drowning.StatusID))
+                        /*if (!target.Unit.ContainsStatusEffect(Drowning.StatusID))
                             target.Unit.ApplyStatusEffect(Drowning.Object, 1);
                         else
-                            target.Unit.ApplyStatusEffect(Drowning.Object, target.Unit.GetStatusAmount(Drowning.StatusID, true));
+                            target.Unit.ApplyStatusEffect(Drowning.Object, target.Unit.GetStatusAmount(Drowning.StatusID, true));*/
+                        target.Unit.ApplyStatusEffect(Drowning.Object, 3);
 
                         exitAmount++;
                     }
