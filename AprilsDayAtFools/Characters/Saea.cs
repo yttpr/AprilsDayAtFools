@@ -156,12 +156,12 @@ namespace AprilsDayAtFools
             BaseCombatTargettingSO left_loop = Slots.SlotTarget([-1], true);
 
             Ability ori1 = new Ability("Placated Origin", "Saea_Ori_1_A");
-            ori1.Description = "Attempt to resurrect an ally in the Left position at 3 health.\nIf no ally was resurrected, apply 8 Shield on this and the Left ally and give them \"Action of Recovery\" as an extra ability.";
+            ori1.Description = "Attempt to resurrect an ally in the Left position at 3 health.\nIf no ally was resurrected, apply 4 Shield on this and the Left ally and give them \"Action of Recovery\" as an extra ability.";
             ori1.AbilitySprite = ResourceLoader.LoadSprite("ability_origin.png");
             ori1.Cost = [Pigments.Purple];
             ori1.Effects = new EffectInfo[3];
             ori1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ResurrectEffect>(), 3, left_loop);
-            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 8, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 2));
+            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 4, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 2));
             ori1.Effects[2] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 3));
             ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect", Karma.Intent]);
             ori1.AddIntentsToTarget(Targeting.Slot_SelfAndLeft, ["Field_Shield"]);
@@ -171,22 +171,22 @@ namespace AprilsDayAtFools
 
             Ability ori2 = new Ability(ori1.ability, "Saea_Ori_2_A", ori1.Cost);
             ori2.Name = "Cordial Origin";
-            ori2.Description = "Attempt to resurrect an ally in the Left position at 5 health.\nIf no ally was resurrected, apply 9 Shield on this and the Left ally and give them \"Action of Reclamation\" as an extra ability.";
+            ori2.Description = "Attempt to resurrect an ally in the Left position at 5 health.\nIf no ally was resurrected, apply 5 Shield on this and the Left ally and give them \"Action of Reclamation\" as an extra ability.";
             ori2.Effects[0].entryVariable = 5;
-            ori2.Effects[1].entryVariable = 9;
+            ori2.Effects[1].entryVariable = 5;
             ori2.Effects[2].effect = act2;
 
             Ability ori3 = new Ability(ori2.ability, "Saea_Ori_3_A", ori1.Cost);
             ori3.Name = "Amiable Origin";
-            ori3.Description = "Attempt to resurrect an ally in the Left position at 8 health.\nIf no ally was resurrected, apply 9 Shield on this and the Left ally and give them \"Action of Repossession\" as an extra ability.";
-            ori3.Effects[0].entryVariable = 8;
+            ori3.Description = "Attempt to resurrect an ally in the Left position at 7 health.\nIf no ally was resurrected, apply 6 Shield on this and the Left ally and give them \"Action of Repossession\" as an extra ability.";
+            ori3.Effects[0].entryVariable = 7;
             ori3.Effects[2].effect = act3;
 
             Ability ori4 = new Ability(ori3.ability, "Saea_Ori_4_A", ori1.Cost);
             ori4.Name = "Hospitable Origin";
-            ori4.Description = "Attempt to resurrect an ally in the Left position at 10 health.\nIf no ally was resurrected, apply 10 Shield on this and the Left ally and give them \"Action of Reappropriation\" as an extra ability.";
-            ori4.Effects[0].entryVariable = 10;
-            ori4.Effects[1].entryVariable = 10;
+            ori4.Description = "Attempt to resurrect an ally in the Left position at 8 health.\nIf no ally was resurrected, apply 8 Shield on this and the Left ally and give them \"Action of Reappropriation\" as an extra ability.";
+            ori4.Effects[0].entryVariable = 8;
+            ori4.Effects[1].entryVariable = 8;
             ori4.Effects[2].effect = act4;
 
             /*EffectInfo animself = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Keyhole", false, Slots.Self));
