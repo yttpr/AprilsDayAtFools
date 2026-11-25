@@ -120,7 +120,7 @@ namespace AprilsDayAtFools
 
 
             Ability finale1 = new Ability("Sudden Finale", "Esther_Finale_1_A");
-            finale1.Description = "Heal this and the Right ally 6 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 6 health.\nInflict 25 Pale on this and the Right ally.";
+            finale1.Description = "Heal this and the Right ally 6 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 6 health.\n25 Pale comes for this and the Right ally.";
             finale1.AbilitySprite = ResourceLoader.LoadSprite("ability_finale.png");
             finale1.Cost = [Pigments.Purple];
             finale1.Effects = new EffectInfo[3];
@@ -134,19 +134,19 @@ namespace AprilsDayAtFools
 
             Ability finale2 = new Ability(finale1.ability, "Esther_Finale_2_A", finale1.Cost);
             finale2.Name = "Announced Finale";
-            finale2.Description = "Heal this and the Right ally 8 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 8 health.\nInflict 25 Pale on this and the Right ally.";
+            finale2.Description = "Heal this and the Right ally 8 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 8 health.\n25 Pale comes for this and the Right ally.";
             finale2.Effects[0].entryVariable = 8;
             finale2.Effects[1].entryVariable = 8;
 
             Ability finale3 = new Ability(finale2.ability, "Esther_Finale_3_A", finale1.Cost);
             finale3.Name = "Prophetic Finale";
-            finale3.Description = "Heal this and the Right ally 10 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 10 health.\nInflict 25 Pale on this and the Right ally.";
+            finale3.Description = "Heal this and the Right ally 10 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 10 health.\n25 Pale comes for this and the Right ally.";
             finale3.Effects[0].entryVariable = 10;
             finale3.Effects[1].entryVariable = 10;
 
             Ability finale4 = new Ability(finale3.ability, "Esther_Finale_4_A", finale1.Cost);
             finale4.Name = "Deterministic Finale";
-            finale4.Description = "Heal this and the Right ally 12 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 12 health.\nInflict 25 Pale on this and the Right ally.";
+            finale4.Description = "Heal this and the Right ally 12 health. If there is no Right ally, revive the most recently deceased applicable party member in the Right position at 12 health.\n25 Pale comes for this and the Right ally.";
             finale4.Effects[0].entryVariable = 12;
             finale4.Effects[1].entryVariable = 12;
             finale4.EffectIntents[1].intents[0] = "Heal_11_20";
