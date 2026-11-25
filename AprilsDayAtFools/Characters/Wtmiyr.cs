@@ -113,11 +113,11 @@ namespace AprilsDayAtFools
             ewlaueffect.m_unitStoredDataID = IDs.Ewlau;
 
             Ability ewlau1 = new Ability("Ewlau Vjallemhe", "Wtmiyr_Ewlau_1_A");
-            ewlau1.Description = "Deal 2 damage to this party member and convert it into a damage boost for this party member. This ability will not reduce health below 1.\nHeal this party member 3 health if this ability did not deal any damage.";
+            ewlau1.Description = "Deal 2 damage to this party member and convert it into a damage boost benefitting the whole party that halves on turn end. This ability will not reduce health below 1 and is fully blocked by Shield and Divine Protection.\nHeal this party member 3 health if this ability did not deal any damage.";
             ewlau1.AbilitySprite = ResourceLoader.LoadSprite("ability_relay.png");
             ewlau1.Cost = [Pigments.Yellow, Pigments.Red, Pigments.Blue];
             ewlau1.Effects = new EffectInfo[3];
-            ewlau1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<NoKillingDamageEffect>(), 2, Slots.Self);
+            ewlau1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<NoKillAllBlockedDamageEffect>(), 2, Slots.Self);
             ewlau1.Effects[1] = Effects.GenerateEffect(ewlaueffect);
             ewlau1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<HealEffect>(), 3, Slots.Self, BasicEffects.DidThat(false, 2));
             ewlau1.AddIntentsToTarget(Slots.Self, ["Damage_1_2", "Misc", "Heal_1_4"]);
@@ -127,20 +127,21 @@ namespace AprilsDayAtFools
 
             Ability ewlau2 = new Ability(ewlau1.ability, "Wtmiyr_Ewlau_2_A", ewlau1.Cost);
             ewlau2.Name = "Ewlau Tsxe";
-            ewlau2.Description = "Deal 2 damage to this party member and convert it into a damage boost for this party member. This ability will not reduce health below 1.\nHeal this party member 5 health if this ability did not deal any damage.";
+            ewlau2.Description = "Deal 3 damage to this party member and convert it into a damage boost benefitting the whole party that halves on turn end. This ability will not reduce health below 1 and is fully blocked by Shield and Divine Protection.\nHeal this party member 5 health if this ability did not deal any damage.";
+            ewlau2.Effects[0].entryVariable = 3;
             ewlau2.Effects[2].entryVariable = 5;
+            ewlau2.EffectIntents[0].intents[0] = "Damage_3_6";
             ewlau2.EffectIntents[0].intents[2] = "Heal_5_10";
 
             Ability ewlau3 = new Ability(ewlau2.ability, "Wtmiyr_Ewlau_3_A", [Pigments.Red, Pigments.Blue]);
             ewlau3.Name = "Ewlau Yruak";
-            ewlau3.Description = "Deal 4 damage to this party member and convert it into a damage boost for this party member. This ability will not reduce health below 1.\nHeal this party member 6 health if this ability did not deal any damage.";
+            ewlau3.Description = "Deal 4 damage to this party member and convert it into a damage boost benefitting the whole party that halves on turn end. This ability will not reduce health below 1 and is fully blocked by Shield and Divine Protection.\nHeal this party member 6 health if this ability did not deal any damage.";
             ewlau3.Effects[0].entryVariable = 4;
             ewlau3.Effects[2].entryVariable = 6;
-            ewlau3.EffectIntents[0].intents[0] = "Damage_3_6";
 
             Ability ewlau4 = new Ability(ewlau3.ability, "Wtmiyr_Ewlau_4_A", ewlau3.Cost);
             ewlau4.Name = "Ewlau Wst";
-            ewlau4.Description = "Deal 5 damage to this party member and convert it into a damage boost for this party member. This ability will not reduce health below 1.\nHeal this party member 8 health if this ability did not deal any damage.";
+            ewlau4.Description = "Deal 5 damage to this party member and convert it into a damage boost benefitting the whole party that halves on turn end. This ability will not reduce health below 1 and is fully blocked by Shield and Divine Protection.\nHeal this party member 8 health if this ability did not deal any damage.";
             ewlau4.Effects[0].entryVariable = 5;
             ewlau4.Effects[2].entryVariable = 8;
 

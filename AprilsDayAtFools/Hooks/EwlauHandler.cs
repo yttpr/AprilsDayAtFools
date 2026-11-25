@@ -15,11 +15,24 @@ namespace AprilsDayAtFools
         }
         public static void NotifCheck(string name, object sender, object args)
         {
+            if (name == TriggerCalls.OnTurnFinished.ToString() && args is IUnit fool && fool.IsUnitCharacter)
+            {
+                int orig = fool.SimpleGetStoredValue(IDs.Ewlau);
+                int num = orig > 1 ? (int)Math.Ceiling((float)orig / 2f) : 0;
+                fool.SimpleSetStoredValue(IDs.Ewlau, num);
+            }
+            else if (name == TriggerCalls.OnRoundFinished.ToString() && args is IUnit enemy && !enemy.IsUnitCharacter)
+            {
+                int orig = enemy.SimpleGetStoredValue(IDs.Ewlau);
+                int num = orig > 1 ? (int)Math.Ceiling((float)orig / 2f) : 0;
+                enemy.SimpleSetStoredValue(IDs.Ewlau, num);
+            }
+
             if (name == TriggerCalls.OnWillApplyDamage.ToString() && args is DamageDealtValueChangeException dealt)
             {
+                //int num = 0;
+                //if (sender is IUnit unit) num = unit.SimpleGetStoredValue(IDs.Ewlau);
                 int num = 0;
-                if (sender is IUnit unit) num = unit.SimpleGetStoredValue(IDs.Ewlau);
-                /*int num = 0;
                 if (sender is IUnit unit && unit.IsUnitCharacter)
                 {
                     foreach (CharacterCombat chara in CombatManager.Instance._stats.CharactersOnField.Values)
@@ -33,7 +46,7 @@ namespace AprilsDayAtFools
                     {
                         num += enemy.SimpleGetStoredValue(IDs.Ewlau);
                     }
-                }*/
+                }
                 dealt.AddModifier(new AdditionValueModifier(true, num));
             }
         }
