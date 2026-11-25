@@ -18,6 +18,8 @@ namespace AprilsDayAtFools
             if (name == TriggerCalls.OnWillApplyDamage.ToString() && args is DamageDealtValueChangeException dealt)
             {
                 int num = 0;
+                if (sender is IUnit unit) num = unit.SimpleGetStoredValue(IDs.Ewlau);
+                /*int num = 0;
                 if (sender is IUnit unit && unit.IsUnitCharacter)
                 {
                     foreach (CharacterCombat chara in CombatManager.Instance._stats.CharactersOnField.Values)
@@ -31,7 +33,7 @@ namespace AprilsDayAtFools
                     {
                         num += enemy.SimpleGetStoredValue(IDs.Ewlau);
                     }
-                }
+                }*/
                 dealt.AddModifier(new AdditionValueModifier(true, num));
             }
         }
