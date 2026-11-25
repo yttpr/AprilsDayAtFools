@@ -100,90 +100,94 @@ namespace AprilsDayAtFools
 
 
             Ability onset1 = new Ability("Onset of Shadows", "Saea_Onset_1_A");
-            onset1.Description = "Heal this and the Right allies 6 health then inflict 6 Karma on them, increasing their maximum health if necessary.\nKarma inflicted on this party member will not exceed 8.";
+            onset1.Description = "Heal this and the Right allies 6 health then inflict 6 Karma on them, increasing their maximum health and resurrecting if necessary.\nKarma inflicted on this party member will not exceed 8.";
             onset1.AbilitySprite = ResourceLoader.LoadSprite("ability_onset.png");
             onset1.Cost = [Pigments.Blue, Pigments.Blue, Pigments.Blue];
-            onset1.Effects = new EffectInfo[4];
+            onset1.Effects = new EffectInfo[5];
             onset1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<MaxHealthlessHealEffect>(), 6, Targeting.Slot_SelfAndRight);
-            onset1.Effects[1] = Effects.GenerateEffect(BasicEffects.Empty, 8);
-            onset1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyKarmaCappedToExitEffect>(), 6, Slots.Self);
-            onset1.Effects[3] = Effects.GenerateEffect(karma, 6, Targeting.Slot_AllyRight);
-            onset1.AddIntentsToTarget(Targeting.Slot_SelfAndRight, ["Heal_5_10", IntentType_GameIDs.Other_MaxHealth.ToString(), Karma.Intent]);
+            onset1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ResurrectEffect>(), 6, Targeting.Slot_SelfAndRight);
+            onset1.Effects[2] = Effects.GenerateEffect(BasicEffects.Empty, 8);
+            onset1.Effects[3] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyKarmaCappedToExitEffect>(), 6, Slots.Self);
+            onset1.Effects[4] = Effects.GenerateEffect(karma, 6, Targeting.Slot_AllyRight);
+            onset1.AddIntentsToTarget(Targeting.Slot_SelfAndRight, ["Heal_5_10", IntentType_GameIDs.Other_MaxHealth.ToString(), IntentType_GameIDs.Other_Resurrect.ToString(), Karma.Intent]);
             onset1.Visuals = Visuals.UglyOnTheInside;
             onset1.AnimationTarget = Targeting.Slot_SelfAndRight;
 
             Ability onset2 = new Ability(onset1.ability, "Saea_Onset_2_A", onset1.Cost);
             onset2.Name = "Onset of Darkness";
-            onset2.Description = "Heal this, the Right, and Far Right allies 7 health then inflict 7 Karma on them, increasing their maximum health if necessary.\nKarma inflicted on this party member will not exceed 9.";
+            onset2.Description = "Heal this, the Right, and Far Right allies 7 health then inflict 7 Karma on them, increasing their maximum health and resurrecting if necessary.\nKarma inflicted on this party member will not exceed 9.";
             onset2.Effects[0].entryVariable = 7;
-            onset2.Effects[1].entryVariable = 9;
-            onset2.Effects[2].entryVariable = 7;
+            onset2.Effects[1].entryVariable = 7;
+            onset2.Effects[2].entryVariable = 9;
             onset2.Effects[3].entryVariable = 7;
+            onset2.Effects[4].entryVariable = 7;
             onset2.AnimationTarget = Slots.SlotTarget([0, 1, 2], true);
             onset2.Effects[0].targets = onset2.ability.animationTarget;
-            onset2.Effects[3].targets = Slots.SlotTarget([1, 2], true);
+            onset2.Effects[1].targets = onset2.ability.animationTarget;
+            onset2.Effects[4].targets = Slots.SlotTarget([1, 2], true);
             onset2.EffectIntents[0].targets = onset2.ability.animationTarget;
 
             Ability onset3 = new Ability(onset2.ability, "Saea_Onset_3_A", onset1.Cost);
             onset3.Name = "Onset of Death";
-            onset3.Description = "Heal this, the Right, the Far Right, and the Far Far Right allies 8 health then inflict 8 Karma on them, increasing their maximum health if necessary.\nKarma inflicted on this party member will not exceed 11.";
+            onset3.Description = "Heal this, the Right, the Far Right, and the Far Far Right allies 8 health then inflict 8 Karma on them, increasing their maximum health and resurrecting if necessary.\nKarma inflicted on this party member will not exceed 11.";
             onset3.Effects[0].entryVariable = 8;
-            onset3.Effects[1].entryVariable = 11;
-            onset3.Effects[2].entryVariable = 8;
+            onset3.Effects[1].entryVariable = 8;
+            onset3.Effects[2].entryVariable = 11;
             onset3.Effects[3].entryVariable = 8;
+            onset3.Effects[4].entryVariable = 8;
             onset3.AnimationTarget = Slots.SlotTarget([0, 1, 2, 3], true);
             onset3.Effects[0].targets = onset3.ability.animationTarget;
-            onset3.Effects[3].targets = Slots.SlotTarget([1, 2, 3], true);
+            onset3.Effects[1].targets = onset3.ability.animationTarget;
+            onset3.Effects[4].targets = Slots.SlotTarget([1, 2, 3], true);
             onset3.EffectIntents[0].targets = onset3.ability.animationTarget;
 
             Ability onset4 = new Ability(onset3.ability, "Saea_Onset_4_A", onset1.Cost);
             onset4.Name = "Onset of Hell";
-            onset4.Description = "Heal this and All allies to the Right 8 health then inflict 8 Karma on them, increasing their maximum health if necessary.\nKarma inflicted on this party member will not exceed 10.";
-            onset4.Effects[1].entryVariable = 10;
+            onset4.Description = "Heal this and All allies to the Right 8 health then inflict 8 Karma on them, increasing their maximum health and resurrecting if necessary.\nKarma inflicted on this party member will not exceed 10.";
+            onset4.Effects[2].entryVariable = 10;
             onset4.AnimationTarget = Slots.SlotTarget([0, 1, 2, 3, 4], true);
             onset4.Effects[0].targets = onset4.ability.animationTarget;
-            onset4.Effects[3].targets = Slots.SlotTarget([1, 2, 3, 4], true);
+            onset4.Effects[1].targets = onset4.ability.animationTarget;
+            onset4.Effects[4].targets = Slots.SlotTarget([1, 2, 3, 4], true);
             onset4.EffectIntents[0].targets = onset4.ability.animationTarget;
 
             Intents.CreateAndAddCustom_Basic_IntentToPool("Claim_A", claim1.ability.abilitySprite, Color.white);
 
-            BaseCombatTargettingSO left_loop = Slots.SlotTarget([-1, 4], true);
+            BaseCombatTargettingSO left_loop = Slots.SlotTarget([-1], true);
 
             Ability ori1 = new Ability("Placated Origin", "Saea_Ori_1_A");
-            ori1.Description = "Attempt to resurrect an ally in the Left position at 3 health, inflicting 10 Karma on them if succesful.\nIf no ally was resurrected, apply 8 Shield on the Left ally and give them \"Action of Recovery\" as an extra ability.\nThis ability assumes the grid loops around.";
+            ori1.Description = "Attempt to resurrect an ally in the Left position at 3 health.\nIf no ally was resurrected, apply 8 Shield on this and the Left ally and give them \"Action of Recovery\" as an extra ability.";
             ori1.AbilitySprite = ResourceLoader.LoadSprite("ability_origin.png");
             ori1.Cost = [Pigments.Purple];
-            ori1.Effects = new EffectInfo[4];
+            ori1.Effects = new EffectInfo[3];
             ori1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ResurrectEffect>(), 3, left_loop);
-            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyKarmaEffect>(), 10, left_loop, BasicEffects.DidThat(true));
-            ori1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 8, left_loop, BasicEffects.DidThat(false, 2));
-            ori1.Effects[3] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 3));
-            ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect", Karma.Intent, "Field_Shield", "Claim_A"]);
+            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 8, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 2));
+            ori1.Effects[2] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 3));
+            ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect", Karma.Intent]);
+            ori1.AddIntentsToTarget(Targeting.Slot_SelfAndLeft, ["Field_Shield"]);
+            ori1.AddIntentsToTarget(left_loop, ["Claim_A"]);
             ori1.Visuals = CustomVisuals.GetVisuals("Salt/Insta/Shatter");
             ori1.AnimationTarget = left_loop;
 
             Ability ori2 = new Ability(ori1.ability, "Saea_Ori_2_A", ori1.Cost);
             ori2.Name = "Cordial Origin";
-            ori2.Description = "Attempt to resurrect an ally in the Left position at 5 health, inflicting 12 Karma on them if succesful.\nIf no ally was resurrected, apply 9 Shield on the Left ally and give them \"Action of Reclamation\" as an extra ability.\nThis ability assumes the grid loops around.";
+            ori2.Description = "Attempt to resurrect an ally in the Left position at 5 health.\nIf no ally was resurrected, apply 9 Shield on this and the Left ally and give them \"Action of Reclamation\" as an extra ability.";
             ori2.Effects[0].entryVariable = 5;
-            ori2.Effects[1].entryVariable = 12;
-            ori2.Effects[2].entryVariable = 9;
-            ori2.Effects[3].effect = act2;
+            ori2.Effects[1].entryVariable = 9;
+            ori2.Effects[2].effect = act2;
 
             Ability ori3 = new Ability(ori2.ability, "Saea_Ori_3_A", ori1.Cost);
             ori3.Name = "Amiable Origin";
-            ori3.Description = "Attempt to resurrect an ally in the Left position at 8 health, inflicting 14 Karma on them if succesful.\nIf no ally was resurrected, apply 9 Shield on the Left ally and give them \"Action of Repossession\" as an extra ability.\nThis ability assumes the grid loops around.";
+            ori3.Description = "Attempt to resurrect an ally in the Left position at 8 health.\nIf no ally was resurrected, apply 9 Shield on this and the Left ally and give them \"Action of Repossession\" as an extra ability.";
             ori3.Effects[0].entryVariable = 8;
-            ori3.Effects[1].entryVariable = 14;
-            ori3.Effects[3].effect = act3;
+            ori3.Effects[2].effect = act3;
 
             Ability ori4 = new Ability(ori3.ability, "Saea_Ori_4_A", ori1.Cost);
             ori4.Name = "Hospitable Origin";
-            ori4.Description = "Attempt to resurrect an ally in the Left position at 10 health, inflicting 15 Karma on them if succesful.\nIf no ally was resurrected, apply 10 Shield on the Left ally and give them \"Action of Reappropriation\" as an extra ability.\nThis ability assumes the grid loops around.";
+            ori4.Description = "Attempt to resurrect an ally in the Left position at 10 health.\nIf no ally was resurrected, apply 10 Shield on this and the Left ally and give them \"Action of Reappropriation\" as an extra ability.";
             ori4.Effects[0].entryVariable = 10;
-            ori4.Effects[1].entryVariable = 15;
-            ori4.Effects[2].entryVariable = 10;
-            ori4.Effects[3].effect = act4;
+            ori4.Effects[1].entryVariable = 10;
+            ori4.Effects[2].effect = act4;
 
             /*EffectInfo animself = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Keyhole", false, Slots.Self));
             EffectInfo animleft = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Keyhole", false, Targeting.Slot_AllyLeft));
