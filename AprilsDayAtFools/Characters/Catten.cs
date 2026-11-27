@@ -53,38 +53,48 @@ namespace AprilsDayAtFools
             catten.AddPassive(liminal);
 
             DamageEffect damage = ScriptableObject.CreateInstance<DamageEffect>();
+            HealEffect heal = ScriptableObject.CreateInstance<HealEffect>();
+            DoubleEffectCondition interestcon = ScriptableObject.CreateInstance<DoubleEffectCondition>();
+            interestcon.And = true;
+            interestcon.first = ScriptableObject.CreateInstance<LessThan10EntropyCondition>();
+            interestcon.second = BasicEffects.DidThat(true, 4);
 
             Ability interest1 = new Ability("Unit Interest", "Cat_Interest_1_A");
-            interest1.Description = "Deal 4 damage to the Opposing enemy and inflict 2 Entropy on the Left, Right, and Opposing enemies.\nGain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
+            interest1.Description = "Deal 4 damage to the Opposing enemy and inflict 2 Entropy on the Left, Right, and Opposing enemies.\nIf damage wasn't dealt, heal 2 health.\nOtherwise, gain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
             interest1.AbilitySprite = ResourceLoader.LoadSprite("ability_interest.png");
             interest1.Cost = [Pigments.Red, Pigments.Blue];
-            interest1.Effects = new EffectInfo[4];
+            interest1.Effects = new EffectInfo[5];
             interest1.Effects[0] = Effects.GenerateEffect(damage, 4, Slots.Front);
             interest1.Effects[1] = Effects.GenerateEffect(entropy, 2, Slots.FrontLeftRight);
-            interest1.Effects[2] = Effects.GenerateEffect(entropy, 3, Slots.Self);
-            interest1.Effects[3] = Effects.GenerateEffect(ScriptableObject.CreateInstance<RefreshAbilityUseEffect>(), 1, Slots.Self, ScriptableObject.CreateInstance<LessThan10EntropyCondition>());
+            interest1.Effects[2] = Effects.GenerateEffect(heal, 2, Slots.Self, BasicEffects.DidThat(false, 2));
+            interest1.Effects[3] = Effects.GenerateEffect(entropy, 3, Slots.Self, BasicEffects.DidThat(true, 3));
+            interest1.Effects[4] = Effects.GenerateEffect(ScriptableObject.CreateInstance<RefreshAbilityUseEffect>(), 1, Slots.Self, interestcon);
             interest1.AddIntentsToTarget(Slots.Front, ["Damage_3_6"]);
             interest1.AddIntentsToTarget(Slots.FrontLeftRight, [Entropy.Intent]);
-            interest1.AddIntentsToTarget(Slots.Self, [Entropy.Intent, IntentType_GameIDs.Misc_Additional.ToString()]);
+            interest1.AddIntentsToTarget(Slots.Self, ["Heal_1_4", Entropy.Intent, IntentType_GameIDs.Misc_Additional.ToString()]);
             interest1.AnimationTarget = Slots.Front;
             interest1.Visuals = CustomVisuals.GetVisuals("Salt/Cube");
 
             Ability interest2 = new Ability(interest1.ability, "Cat_Interest_2_A", interest1.Cost);
             interest2.Name = "Dozen Interest";
-            interest2.Description = "Deal 6 damage to the Opposing enemy and inflict 2 Entropy on the Left, Right, and Opposing enemies.\nGain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
+            interest2.Description = "Deal 6 damage to the Opposing enemy and inflict 2 Entropy on the Left, Right, and Opposing enemies.\nIf damage wasn't dealt, heal 4 health.\nOtherwise, gain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
             interest2.Effects[0].entryVariable = 6;
+            interest2.Effects[2].entryVariable = 4;
 
             Ability interest3 = new Ability(interest2.ability, "Cat_Interest_3_A", interest1.Cost);
             interest3.Name = "Score Interest";
-            interest3.Description = "Deal 7 damage to the Opposing enemy and inflict 3 Entropy on the Left, Right, and Opposing enemies.\nGain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
+            interest3.Description = "Deal 7 damage to the Opposing enemy and inflict 3 Entropy on the Left, Right, and Opposing enemies.\nIf damage wasn't dealt, heal 5 health.\nOtherwise, gain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
             interest3.Effects[0].entryVariable = 7;
             interest3.Effects[1].entryVariable = 3;
+            interest3.Effects[2].entryVariable = 5;
             interest3.EffectIntents[0].intents[0] = "Damage_7_10";
+            interest3.EffectIntents[2].intents[0] = "Heal_5_10";
 
             Ability interest4 = new Ability(interest3.ability, "Cat_Interest_4_A", interest1.Cost);
             interest4.Name = "Gross Interest";
-            interest4.Description = "Deal 7 damage to the Opposing enemy and inflict 4 Entropy on the Left, Right, and Opposing enemies.\nGain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
+            interest4.Description = "Deal 7 damage to the Opposing enemy and inflict 4 Entropy on the Left, Right, and Opposing enemies.\nIf damage wasn't dealt, heal 6 health.\nOtherwise, gain 3 Entropy and refresh this party member's ability usage if they have less than 10 Entropy.";
             interest4.Effects[1].entryVariable = 4;
+            interest4.Effects[2].entryVariable = 6;
 
             RemoveStatusEffectEffect remove = ScriptableObject.CreateInstance<RemoveStatusEffectEffect>();
             remove._status = Entropy.Object;
@@ -92,36 +102,36 @@ namespace AprilsDayAtFools
             byExit._usePreviousExitValue = true;
 
             Ability graph1 = new Ability("Linear Graph", "Cat_Graph_1_A");
-            graph1.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.";
+            graph1.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 2 health.";
             graph1.AbilitySprite = ResourceLoader.LoadSprite("ability_graph.png");
             graph1.Cost = [Pigments.Blue, Pigments.Yellow, Pigments.Red];
             graph1.Effects = new EffectInfo[3];
             graph1.Effects[0] = Effects.GenerateEffect(remove, 1, Targeting.Unit_AllOpponents);
             graph1.Effects[1] = Effects.GenerateEffect(byExit, 1, Slots.Front);
-            graph1.Effects[2] = Effects.GenerateEffect(BasicEffects.Empty, 0, Slots.Self);
+            graph1.Effects[2] = Effects.GenerateEffect(heal, 2, Slots.Self);
             graph1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [Entropy.Rem]);
             graph1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
+            graph1.AddIntentsToTarget(Slots.Self, ["Heal_1_4"]);
             graph1.AnimationTarget = Slots.Front;
             graph1.Visuals = CustomVisuals.GetVisuals("Salt/Drill");
 
             Ability graph2 = new Ability(graph1.ability, "Cat_Graph_2_A", graph1.Cost);
             graph2.Name = "Polynomial Graph";
-            graph2.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 2 health.";
-            graph2.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<HealEffect>(), 2, Slots.Self);
-            graph2.AddIntentsToTarget(Slots.Self, ["Heal_1_4"]);
+            graph2.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 4 health.";
+            graph2.Effects[2].entryVariable = 4;
             graph2.EffectIntents[1].intents[0] = "Damage_11_15";
 
             Ability graph3 = new Ability(graph2.ability, "Cat_Graph_3_A", graph1.Cost);
             graph3.Name = "Exponential Graph";
-            graph3.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 4 health.";
-            graph3.Effects[2].entryVariable = 4;
+            graph3.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 6 health.";
+            graph3.Effects[2].entryVariable = 6;
             graph3.EffectIntents[1].intents[0] = "Damage_16_20";
+            graph1.EffectIntents[2].intents[0] = "Heal_5_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
             graph4.Name = "Factorial Graph";
-            graph4.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 5 health.";
-            graph4.Effects[2].entryVariable = 5;
-            graph4.EffectIntents[2].intents[0] = "Heal_5_10";
+            graph4.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 7 health.";
+            graph4.Effects[2].entryVariable = 7;
             graph4.EffectIntents[1].intents[0] = "Damage_21";
 
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");
