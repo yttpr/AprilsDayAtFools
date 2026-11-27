@@ -35,7 +35,7 @@ namespace AprilsDayAtFools
             catten.UsesBasicAbility = true;
             //slap
             catten.UsesAllAbilities = false;
-            catten.MovesOnOverworld = false;
+            catten.MovesOnOverworld = true;
             catten.Animator = Joyce.Assets.LoadAsset<RuntimeAnimatorController>("Assets/CattenAnim/CattenAnimator.overrideController");
             catten.FrontSprite = ResourceLoader.LoadSprite("CattenFront.png");
             catten.BackSprite = ResourceLoader.LoadSprite("CattenBack.png");
