@@ -56,38 +56,42 @@ namespace AprilsDayAtFools
             damage.Heal = ScriptableObject.CreateInstance<ApplyShieldSlotEffect>();
             ApplyKarmaEffect karma = ScriptableObject.CreateInstance<ApplyKarmaEffect>();
 
+            DamageEffect hit = ScriptableObject.CreateInstance<DamageEffect>();
+            HealPassPrevExitEffect prevHeal = ScriptableObject.CreateInstance<HealPassPrevExitEffect>();
+            prevHeal.usePreviousExitValue = true;
+            ApplyShieldSlotEffect prevShield = ScriptableObject.CreateInstance<ApplyShieldSlotEffect>();
+            prevShield._UsePreviousExitValueAsMultiplier = true;
+
             Ability claim1 = new Ability("Action of Recovery", "Saea_Claim_1_A");
-            claim1.Description = "Deal 4 damage to the Opposing enemy and gain Shield for the amount of damage dealt.\nIf the full amount of damage did not occur, refresh this party member's ability usage and remove this ability.";
+            claim1.Description = "Deal 4 damage to the Opposing enemy and heal for the amount dealt. If no healing was received, gain Shield instead.\nLose this ability.";
             claim1.AbilitySprite = ResourceLoader.LoadSprite("ability_claim.png");
             claim1.Cost = [Pigments.Grey, Pigments.Grey, Pigments.Red];
             claim1.Effects = new EffectInfo[4];
-            claim1.Effects[0] = Effects.GenerateEffect(damage, 4, Slots.Front);
-            claim1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ExitMeetsEntryEffect>(), 8);
-            claim1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<RefreshAbilityUseEffect>(), 1, Slots.Self, BasicEffects.DidThat(false));
-            claim1.Effects[3] = Effects.GenerateEffect(BasicEffects.Empty, 0, Slots.Self, BasicEffects.DidThat(false, 2));
+            claim1.Effects[0] = Effects.GenerateEffect(hit, 4, Slots.Front);
+            claim1.Effects[1] = Effects.GenerateEffect(prevHeal, 1, Slots.Self);
+            claim1.Effects[2] = Effects.GenerateEffect(prevShield, 1, Slots.Self, BasicEffects.DidThat(false));
+            claim1.Effects[3] = Effects.GenerateEffect(BasicEffects.Empty, 0, Slots.Self);
             claim1.AddIntentsToTarget(Slots.Front, ["Damage_3_6"]);
-            claim1.AddIntentsToTarget(Slots.Self, ["Field_Shield", "Misc"]);
+            claim1.AddIntentsToTarget(Slots.Self, ["Heal_1_4", "Field_Shield", "Misc"]);
             claim1.Visuals = Visuals.Womb;
             claim1.AnimationTarget = Slots.Front;
 
             Ability claim2 = new Ability(claim1.ability, "Saea_Claim_2_A", claim1.Cost);
             claim2.Name = "Action of Reclamation";
-            claim2.Description = "Deal 6 damage to the Opposing enemy and gain Shield for the amount of damage dealt.\nIf the full amount of damage did not occur, refresh this party member's ability usage and remove this ability.";
+            claim2.Description = "Deal 6 damage to the Opposing enemy and heal for the amount dealt. If no healing was received, gain Shield instead.\nLose this ability.";
             claim2.Effects[0].entryVariable = 6;
-            claim2.Effects[1].entryVariable = 12;
+            claim2.EffectIntents[1].intents[0] = "Heal_5_10";
 
             Ability claim3 = new Ability(claim2.ability, "Saea_Claim_3_A", claim1.Cost);
             claim3.Name = "Action of Repossession";
-            claim3.Description = "Deal 7 damage to the Opposing enemy and gain Shield for the amount of damage dealt.\nIf the full amount of damage did not occur, refresh this party member's ability usage and remove this ability.";
+            claim3.Description = "Deal 7 damage to the Opposing enemy and heal for the amount dealt. If no healing was received, gain Shield instead.\nLose this ability.";
             claim3.Effects[0].entryVariable = 7;
             claim3.EffectIntents[0].intents[0] = "Damage_7_10";
-            claim3.Effects[1].entryVariable = 14;
 
             Ability claim4 = new Ability(claim3.ability, "Saea_Claim_4_A", claim1.Cost);
             claim4.Name = "Action of Reappropriation";
-            claim4.Description = "Deal 8 damage to the Opposing enemy and gain Shield for the amount of damage dealt.\nIf the full amount of damage did not occur, refresh this party member's ability usage and remove this ability.";
+            claim4.Description = "Deal 8 damage to the Opposing enemy and heal for the amount dealt. If no healing was received, gain Shield instead.\nLose this ability.";
             claim4.Effects[0].entryVariable = 8;
-            claim4.Effects[1].entryVariable = 16;
 
             AddExtraAbilityIfNotHaveEffect act1 = AddExtraAbilityIfNotHaveEffect.Create(claim1.GenerateCharacterAbility(true));
             claim1.Effects[3].effect = act1.Remove;
@@ -161,8 +165,8 @@ namespace AprilsDayAtFools
             ori1.Cost = [Pigments.Purple];
             ori1.Effects = new EffectInfo[3];
             ori1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ResurrectEffect>(), 3, left_loop);
-            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 4, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 2));
-            ori1.Effects[2] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 3));
+            ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 4, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 1));
+            ori1.Effects[2] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 2));
             ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect", Karma.Intent]);
             ori1.AddIntentsToTarget(Targeting.Slot_SelfAndLeft, ["Field_Shield"]);
             ori1.AddIntentsToTarget(left_loop, ["Claim_A"]);

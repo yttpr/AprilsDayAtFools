@@ -135,34 +135,35 @@ namespace AprilsDayAtFools
             graph4.EffectIntents[1].intents[0] = "Damage_21";
 
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");
-            line1.Description = "Deal 5 damage to the Left and Right enemies and inflict 4 Entropy on them.\nGain 5 Entropy.";
+            line1.Description = "Deal 5 damage to the Left and Right enemies and inflict 4 Entropy on them.\nIf damage was dealt, gain 5 Entropy. Otherwise, lose all Entropy.";
             line1.AbilitySprite = ResourceLoader.LoadSprite("ability_line.png");
             line1.Cost = [Pigments.Blue, Pigments.Red, Pigments.Red];
-            line1.Effects = new EffectInfo[3];
+            line1.Effects = new EffectInfo[4];
             line1.Effects[0] = Effects.GenerateEffect(damage, 5, Slots.LeftRight);
             line1.Effects[1] = Effects.GenerateEffect(entropy, 4, Slots.LeftRight);
-            line1.Effects[2] = Effects.GenerateEffect(entropy, 5, Slots.Self);
+            line1.Effects[2] = Effects.GenerateEffect(entropy, 5, Slots.Self, BasicEffects.DidThat(true, 2));
+            line1.Effects[3] = Effects.GenerateEffect(remove, 1, Slots.Self, BasicEffects.DidThat(false, 3));
             line1.AddIntentsToTarget(Slots.LeftRight, ["Damage_3_6", Entropy.Intent]);
-            line1.AddIntentsToTarget(Slots.Self, [Entropy.Intent]);
+            line1.AddIntentsToTarget(Slots.Self, [Entropy.Intent, Entropy.Rem]);
             line1.AnimationTarget = Slots.LeftRight;
             line1.Visuals = Visuals.Strum;
 
             Ability line2 = new Ability(line1.ability, "Cat_Line_2_A", line1.Cost);
             line2.Name = "Line Weight";
-            line2.Description = "Deal 7 damage to the Left and Right enemies and inflict 5 Entropy on them.\nGain 5 Entropy.";
+            line2.Description = "Deal 7 damage to the Left and Right enemies and inflict 5 Entropy on them.\nIf damage was dealt, gain 5 Entropy. Otherwise, lose all Entropy.";
             line2.Effects[0].entryVariable = 7;
             line2.Effects[1].entryVariable = 5;
             line2.EffectIntents[0].intents[0] = "Damage_7_10";
 
             Ability line3 = new Ability(line2.ability, "Cat_Line_3_A", line1.Cost);
             line3.Name = "Line Gesture";
-            line3.Description = "Deal 9 damage to the Left and Right enemies and inflict 6 Entropy on them.\nGain 5 Entropy.";
+            line3.Description = "Deal 9 damage to the Left and Right enemies and inflict 6 Entropy on them.\nIf damage was dealt, gain 5 Entropy. Otherwise, lose all Entropy.";
             line3.Effects[0].entryVariable = 9;
             line3.Effects[1].entryVariable = 6;
 
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";
-            line4.Description = "Deal 10 damage to the Left and Right enemies and inflict 8 Entropy on them.\nGain 5 Entropy.";
+            line4.Description = "Deal 10 damage to the Left and Right enemies and inflict 8 Entropy on them.\nIf damage was dealt, gain 5 Entropy. Otherwise, lose all Entropy.";
             line4.Effects[0].entryVariable = 10;
             line4.Effects[1].entryVariable = 8;
 
