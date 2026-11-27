@@ -102,13 +102,13 @@ namespace AprilsDayAtFools
             byExit._usePreviousExitValue = true;
 
             Ability graph1 = new Ability("Linear Graph", "Cat_Graph_1_A");
-            graph1.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 2 health.";
+            graph1.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 4 health.";
             graph1.AbilitySprite = ResourceLoader.LoadSprite("ability_graph.png");
             graph1.Cost = [Pigments.Blue, Pigments.Yellow, Pigments.Red];
             graph1.Effects = new EffectInfo[3];
             graph1.Effects[0] = Effects.GenerateEffect(remove, 1, Targeting.Unit_AllOpponents);
             graph1.Effects[1] = Effects.GenerateEffect(byExit, 1, Slots.Front);
-            graph1.Effects[2] = Effects.GenerateEffect(heal, 2, Slots.Self);
+            graph1.Effects[2] = Effects.GenerateEffect(heal, 4, Slots.Self);
             graph1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [Entropy.Rem]);
             graph1.AddIntentsToTarget(Slots.Front, ["Damage_7_10"]);
             graph1.AddIntentsToTarget(Slots.Self, ["Heal_1_4"]);
@@ -117,21 +117,21 @@ namespace AprilsDayAtFools
 
             Ability graph2 = new Ability(graph1.ability, "Cat_Graph_2_A", graph1.Cost);
             graph2.Name = "Polynomial Graph";
-            graph2.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 4 health.";
-            graph2.Effects[2].entryVariable = 4;
+            graph2.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 6 health.";
+            graph2.Effects[2].entryVariable = 6;
             graph2.EffectIntents[1].intents[0] = "Damage_11_15";
+            graph2.EffectIntents[2].intents[0] = "Heal_5_10";
 
             Ability graph3 = new Ability(graph2.ability, "Cat_Graph_3_A", graph1.Cost);
             graph3.Name = "Exponential Graph";
-            graph3.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 6 health.";
-            graph3.Effects[2].entryVariable = 6;
+            graph3.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 7 health.";
+            graph3.Effects[2].entryVariable = 7;
             graph3.EffectIntents[1].intents[0] = "Damage_16_20";
-            graph1.EffectIntents[2].intents[0] = "Heal_5_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
             graph4.Name = "Factorial Graph";
-            graph4.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 7 health.";
-            graph4.Effects[2].entryVariable = 7;
+            graph4.Description = "Remove all Entropy from all enemies.\nDeal damage to the Opposing enemy equal to the amount of Entropy removed.\nHeal this party member 8 health.";
+            graph4.Effects[2].entryVariable = 8;
             graph4.EffectIntents[1].intents[0] = "Damage_21";
 
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");
