@@ -1,5 +1,6 @@
 ﻿using MonoMod.RuntimeDetour;
 using System;
+using UnityEngine;
 using System.Reflection;
 
 namespace AprilsDayAtFools
@@ -73,19 +74,35 @@ namespace AprilsDayAtFools
         public static void CharacterDamagedUIAction_Constructor(Action<CharacterDamagedUIAction, int, int, int, int, string, bool> orig, CharacterDamagedUIAction self, int id, int currentHealth, int maxHealth, int totalAmount, string dmgTypeID, bool triggerAnimations)
         {
             orig(self, id, currentHealth, maxHealth, totalAmount, dmgTypeID, triggerAnimations);
-            if (CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(DoFake) > 0)
+            try
             {
-                CombatManager.Instance._stats.TryGetCharacter(id)._currentHealth = CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(StoreHealth);
-                self._currentHealth = CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(StoreHealth);
+                CharacterCombat chara = CombatManager.Instance._stats.TryGetCharacter(id);
+                if (chara != null && chara.SimpleGetStoredValue(DoFake) > 0)
+                {
+                    chara._currentHealth = chara.SimpleGetStoredValue(StoreHealth);
+                    self._currentHealth = chara.SimpleGetStoredValue(StoreHealth);
+                }
+            }
+            catch
+            {
+                Debug.LogWarning("probably chara null. ADAF hook");
             }
         }
         public static void EnemyDamagedUIAction_Constructor(Action<EnemyDamagedUIAction, int, int, int, int, string, bool, bool> orig, EnemyDamagedUIAction self, int id, int currentHealth, int maxHealth, int totalAmount, string dmgTypeID, bool triggerPopUp, bool triggerAnimations)
         {
             orig(self, id, currentHealth, maxHealth, totalAmount, dmgTypeID, triggerPopUp, triggerAnimations);
-            if (CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(DoFake) > 0)
+            try
             {
-                CombatManager.Instance._stats.TryGetCharacter(id)._currentHealth = CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(StoreHealth);
-                self._currentHealth = CombatManager.Instance._stats.TryGetCharacter(id).SimpleGetStoredValue(StoreHealth);
+                EnemyCombat enemy = CombatManager.Instance._stats.TryGetEnemyOnField(id);
+                if (enemy != null && enemy.SimpleGetStoredValue(DoFake) > 0)
+                {
+                    enemy._currentHealth = enemy.SimpleGetStoredValue(StoreHealth);
+                    self._currentHealth = enemy.SimpleGetStoredValue(StoreHealth);
+                }
+            }
+            catch
+            {
+                Debug.LogError("probably enemy null. ADAF hook");
             }
         }
     }
