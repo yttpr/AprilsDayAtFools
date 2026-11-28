@@ -134,13 +134,13 @@ namespace AprilsDayAtFools
             line2.Name = "Line Weight";
             line2.Description = "Deal 4 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line2.Effects[0].entryVariable = 4;
-            line2.EffectIntents[0].intents[1] = Entropy.Intent_7_9;
+            line2.EffectIntents[1].intents[1] = Entropy.Intent_7_9;
 
             Ability line3 = new Ability(line2.ability, "Cat_Line_3_A", line1.Cost);
             line3.Name = "Line Gesture";
             line3.Description = "Deal 5 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line3.Effects[0].entryVariable = 5;
-            line3.EffectIntents[0].intents[1] = Entropy.Intent_10_12;
+            line3.EffectIntents[1].intents[1] = Entropy.Intent_10_12;
 
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";
