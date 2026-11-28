@@ -15,13 +15,13 @@ namespace AprilsDayAtFools
         }
         public static void NotifCheck(string name, object sender, object args)
         {
-            if (name == TriggerCalls.OnTurnFinished.ToString() && args is IUnit fool && fool.IsUnitCharacter)
+            if (name == TriggerCalls.OnTurnFinished.ToString() && sender is IUnit fool && fool.IsUnitCharacter)
             {
                 int orig = fool.SimpleGetStoredValue(IDs.Ewlau);
                 int num = orig > 1 ? (int)Math.Ceiling((float)orig / 2f) : 0;
                 fool.SimpleSetStoredValue(IDs.Ewlau, num);
             }
-            else if (name == TriggerCalls.OnRoundFinished.ToString() && args is IUnit enemy && !enemy.IsUnitCharacter)
+            else if (name == TriggerCalls.OnRoundFinished.ToString() && sender is IUnit enemy && !enemy.IsUnitCharacter)
             {
                 int orig = enemy.SimpleGetStoredValue(IDs.Ewlau);
                 int num = orig > 1 ? (int)Math.Ceiling((float)orig / 2f) : 0;
