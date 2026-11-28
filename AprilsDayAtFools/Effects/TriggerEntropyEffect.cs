@@ -13,7 +13,7 @@ namespace AprilsDayAtFools
             {
                 if (target.HasUnit)
                 {
-                    target.Unit.SimpleSetStoredValue(Entropy.Limit, target.Unit.SimpleGetStoredValue(Entropy.Limit) - entryVariable));
+                    target.Unit.SimpleSetStoredValue(Entropy.Limit, target.Unit.SimpleGetStoredValue(Entropy.Limit) - entryVariable);
                     CombatManager.Instance.PostNotification(Entropy.TriggerCall, target.Unit, null);
                     exitAmount++;
                 }
