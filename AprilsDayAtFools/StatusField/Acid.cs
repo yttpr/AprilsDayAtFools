@@ -27,13 +27,13 @@ namespace AprilsDayAtFools
             
             if (!LoadedDBsHandler.CombatDB.m_TxtColorPool.ContainsKey(DamageType)) LoadedDBsHandler.CombatDB.AddNewTextColor(DamageType, acidGradient);
 
-            if (!LoadedDBsHandler.CombatDB.m_SoundPool.ContainsKey(DamageType)) LoadedDBsHandler.CombatDB.AddNewSound(DamageType, LoadedDBsHandler.CombatDB.m_SoundPool[CombatType_GameIDs.Dmg_Ruptured.ToString()]);
+            if (!LoadedDBsHandler.CombatDB.m_SoundPool.ContainsKey(DamageType)) LoadedDBsHandler.CombatDB.AddNewSound(DamageType, "event:/Lunacy/Misc4/Acid_Dmg");
 
             StatusEffectInfoSO AcidInfo = ScriptableObject.CreateInstance<StatusEffectInfoSO>();
             AcidInfo.icon = ResourceLoader.LoadSprite("Acid.png");
             AcidInfo._statusName = "Acid";
             AcidInfo._description = "On using an ability, take 3 indirect damage. Reduce Acid by 1 at the end of each turn, and on activation for party members.";
-            AcidInfo._applied_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Ruptured_ID.ToString()]._EffectInfo._applied_SE_Event;
+            AcidInfo._applied_SE_Event = "event:/Lunacy/Misc4/Acid_Apply";
             AcidInfo._removed_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Ruptured_ID.ToString()]._EffectInfo.RemovedSoundEvent;
             AcidInfo._updated_SE_Event = LoadedDBsHandler.StatusFieldDB._StatusEffects[StatusField_GameIDs.Ruptured_ID.ToString()]._EffectInfo.UpdatedSoundEvent;
 

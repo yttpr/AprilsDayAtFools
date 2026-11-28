@@ -69,7 +69,7 @@ namespace AprilsDayAtFools
             interest1.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cube", false, Slots.FrontLeftRight));
             interest1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DistributeEntropyEffect>(), 8, Slots.FrontLeftRight);
             interest1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [IntentType_GameIDs.Misc_State_Sit.ToString()]);
-            interest1.AddIntentsToTarget(Slots.FrontLeftRight, [Entropy.Intent]);
+            interest1.AddIntentsToTarget(Slots.FrontLeftRight, [Entropy.Intent_7_9]);
             interest1.AnimationTarget = Slots.Front;
             interest1.Visuals = null;
 
@@ -77,16 +77,19 @@ namespace AprilsDayAtFools
             interest2.Name = "Dozen Interest";
             interest2.Description = "Trigger Entropy on all enemies.\nDistribute 11 Entropy between the Left, Right, and Opposing enemies.";
             interest2.Effects[2].entryVariable = 11;
+            interest2.EffectIntents[1].intents[0] = Entropy.Intent_10_12;
 
             Ability interest3 = new Ability(interest2.ability, "Cat_Interest_3_A", interest1.Cost);
             interest3.Name = "Score Interest";
             interest3.Description = "Trigger Entropy on all enemies.\nDistribute 14 Entropy between the Left, Right, and Opposing enemies.";
             interest3.Effects[2].entryVariable = 14;
+            interest3.EffectIntents[1].intents[0] = Entropy.Intent_1_3;
 
             Ability interest4 = new Ability(interest3.ability, "Cat_Interest_4_A", interest1.Cost);
             interest4.Name = "Gross Interest";
             interest4.Description = "Trigger Entropy on all enemies.\nDistribute 16 Entropy between the Left, Right, and Opposing enemies.";
             interest4.Effects[2].entryVariable = 16;
+            interest4.EffectIntents[1].intents[0] = Entropy.Intent_4_6;
 
 
             Ability graph1 = new Ability("Linear Graph", "Cat_Graph_1_A");
@@ -96,7 +99,7 @@ namespace AprilsDayAtFools
             graph1.Effects = new EffectInfo[2];
             graph1.Effects[0] = Effects.GenerateEffect(entropydamage, 4, Slots.Front);
             graph1.Effects[1] = Effects.GenerateEffect(trigger, 15, Slots.Front);
-            graph1.AddIntentsToTarget(Slots.Front, ["Damage_3_6", "Misc_State_Sit"]);
+            graph1.AddIntentsToTarget(Slots.Front, ["Misc_Hidden", "Damage_3_6", "Misc_State_Sit"]);
             graph1.AnimationTarget = Slots.Front;
             graph1.Visuals = CustomVisuals.GetVisuals("Salt/Drill");
 
@@ -109,7 +112,7 @@ namespace AprilsDayAtFools
             graph3.Name = "Exponential Graph";
             graph3.Description = "Deal 8 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
             graph3.Effects[0].entryVariable = 8;
-            graph3.EffectIntents[0].intents[0] = "Damage_7_10";
+            graph3.EffectIntents[0].intents[1] = "Damage_7_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
             graph4.Name = "Factorial Graph";
@@ -123,7 +126,7 @@ namespace AprilsDayAtFools
             line1.Effects = new EffectInfo[1];
             line1.Effects[0] = Effects.GenerateEffect(damage_entropy, 3, highlow);
             line1.AddIntentsToTarget(Targeting.Unit_AllOpponents, ["Misc_Hidden"]);
-            line1.AddIntentsToTarget(highlow, ["Damage_3_6", Entropy.Intent]);
+            line1.AddIntentsToTarget(highlow, ["Damage_3_6", Entropy.Intent_4_6]);
             line1.AnimationTarget = highlow;
             line1.Visuals = Visuals.Strum;
 
@@ -131,12 +134,13 @@ namespace AprilsDayAtFools
             line2.Name = "Line Weight";
             line2.Description = "Deal 4 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line2.Effects[0].entryVariable = 4;
-            line2.EffectIntents[0].intents[0] = "Damage_7_10";
+            line2.EffectIntents[0].intents[1] = Entropy.Intent_7_9;
 
             Ability line3 = new Ability(line2.ability, "Cat_Line_3_A", line1.Cost);
             line3.Name = "Line Gesture";
             line3.Description = "Deal 5 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line3.Effects[0].entryVariable = 5;
+            line3.EffectIntents[0].intents[1] = Entropy.Intent_10_12;
 
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";

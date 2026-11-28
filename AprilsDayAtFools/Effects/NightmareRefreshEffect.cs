@@ -24,7 +24,7 @@ namespace AprilsDayAtFools
                             target.Unit.ApplyStatusEffect(Drowning.Object, 1);
                         else
                             target.Unit.ApplyStatusEffect(Drowning.Object, target.Unit.GetStatusAmount(Drowning.StatusID, true));*/
-                        target.Unit.ApplyStatusEffect(Drowning.Object, 3);
+                        target.Unit.ApplyStatusEffect(Drowning.Object, 5);
 
                         exitAmount++;
                     }
