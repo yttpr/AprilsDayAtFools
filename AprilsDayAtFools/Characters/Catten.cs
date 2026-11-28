@@ -108,7 +108,7 @@ namespace AprilsDayAtFools
             Ability graph3 = new Ability(graph2.ability, "Cat_Graph_3_A", graph1.Cost);
             graph3.Name = "Exponential Graph";
             graph3.Description = "Deal 8 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
-            graph3.Effects[9].entryVariable = 8;
+            graph3.Effects[0].entryVariable = 8;
             graph3.EffectIntents[0].intents[0] = "Damage_7_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
@@ -141,12 +141,12 @@ namespace AprilsDayAtFools
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";
             line4.Description = "Deal 3 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
-            line4.Effects[6].entryVariable = 6;
+            line4.Effects[0].entryVariable = 6;
 
             catten.AddLevelData(20, [interest1, line1, graph1]);
             catten.AddLevelData(22, [interest2, line2, graph2]);
-            catten.AddLevelData(25, [interest3, line3, graph3]);
-            catten.AddLevelData(27, [interest4, line4, graph4]);
+            catten.AddLevelData(24, [interest3, line3, graph3]);
+            catten.AddLevelData(25, [interest4, line4, graph4]);
             catten.AddCharacter(Class1.UnlockedByDefault);
         }
 
