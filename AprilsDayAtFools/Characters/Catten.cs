@@ -17,6 +17,8 @@ namespace AprilsDayAtFools
             TriggerEntropyEffect trigger = ScriptableObject.CreateInstance<TriggerEntropyEffect>();
             CasterStoredValueSetEffect reset_entropy = ScriptableObject.CreateInstance<CasterStoredValueSetEffect>();
             reset_entropy._valueName = Entropy.Limit;
+            CasterStoredValueSetEffect liminal_effect = ScriptableObject.CreateInstance<CasterStoredValueSetEffect>();
+            liminal_effect._valueName = IDs.Liminal;
 
             AttackAnimationOnCondition anims_on = ScriptableObject.CreateInstance<AttackAnimationOnCondition>();
             anims_on.Should = true;
@@ -28,12 +30,13 @@ namespace AprilsDayAtFools
             liminal._passiveName = "Liminal (3)";
             liminal.m_PassiveID = IDs.Liminal;
             liminal.passiveIcon = ResourceLoader.LoadSprite("LiminalPassive.png");
-            liminal._characterDescription = "Entropy's interval on this party member will not reduce below 3 seconds.\nOn turn start, reset Entropy's timer on this party member.";
+            liminal._characterDescription = "Entropy's interval on this party member will not reduce below 3 seconds.\nOn turn end, reset Entropy's timer on this party member.";
             liminal._enemyDescription = "Reset Entropy's timer on this enemy on turn end.";
-            liminal._triggerOn = [TriggerCalls.OnTurnStart, TriggerCalls.OnPlayerTurnEnd_ForEnemy];
+            liminal._triggerOn = [TriggerCalls.OnTurnFinished, TriggerCalls.OnPlayerTurnEnd_ForEnemy];
             liminal.conditions = [];
-            liminal.doesPassiveTriggerInformationPanel = true;
-            liminal.effects = [Effects.GenerateEffect(reset_entropy, 30, Slots.Self)];
+            liminal.doesPassiveTriggerInformationPanel = false;
+            liminal.effects = [Effects.GenerateEffect(reset_entropy, 30, Slots.Self),
+            Effects.GenerateEffect(liminal_effect, 1, Slots.Self)];
             liminal.AddToPassiveDatabase();
             liminal.AddPassiveToGlossary("Liminal", "Entropy's interval on this party member will not reduce below 3 seconds.\nOn turn end, reset Entropy's timer on this party member.");
 

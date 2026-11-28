@@ -10,11 +10,13 @@ namespace AprilsDayAtFools
     {
         public static void PostNotification(Action<CombatManager, string, object, object> orig, CombatManager self, string notificationName, object sender, object args)
         {
-            if (notificationName == Entropy.TriggerCall && sender is IUnit unit && !unit.IsUnitCharacter && !(args is bool val && val))
+            if (notificationName == Entropy.TriggerCall && sender is IUnit unit && !(args is bool val && val))
             {
-                foreach (CharacterCombat chara in CombatManager.Instance._stats.CharactersOnField.Values)
+                if (unit.SimpleGetStoredValue(IDs.Liminal) > 0)
                 {
-                    if (chara.SimpleGetStoredValue(IDs.Liminal) > 0) return;
+                    CombatManager.Instance.StartCoroutine(EntropySE_SO.AddTurnsThread(sender));
+                    unit.SimpleSetStoredValue(IDs.Liminal, 0);
+                    return;
                 }
             }
             orig(self, notificationName, sender, args);
