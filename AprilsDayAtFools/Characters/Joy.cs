@@ -224,7 +224,7 @@ namespace AprilsDayAtFools
             digestiblefireworks.ConsumeOnTrigger = TriggerCalls.Count;
             digestiblefireworks.ConsumeOnUse = true;
             digestiblefireworks.ConsumeConditions = [];
-            digestiblefireworks.ShopPrice = 3;
+            digestiblefireworks.ShopPrice = 1;
             digestiblefireworks.IsShopItem = true;
             digestiblefireworks.StartsLocked = true;
             digestiblefireworks.OnUnlockUsesTHE = true;
