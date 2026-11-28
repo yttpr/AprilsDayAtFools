@@ -63,7 +63,7 @@ namespace AprilsDayAtFools
             Ability interest1 = new Ability("Unit Interest", "Cat_Interest_1_A");
             interest1.Description = "Trigger Entropy on all enemies.\nDistribute 8 Entropy between the Left, Right, and Opposing enemies.";
             interest1.AbilitySprite = ResourceLoader.LoadSprite("ability_interest.png");
-            interest1.Cost = [Pigments.Red, Pigments.Blue];
+            interest1.Cost = [Pigments.Blue, Pigments.Red];
             interest1.Effects = new EffectInfo[3];
             interest1.Effects[0] = Effects.GenerateEffect(trigger, 15, Targeting.Unit_AllOpponents);
             interest1.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cube", false, Slots.FrontLeftRight));
@@ -119,7 +119,7 @@ namespace AprilsDayAtFools
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");
             line1.Description = "Deal 3 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line1.AbilitySprite = ResourceLoader.LoadSprite("ability_line.png");
-            line1.Cost = [Pigments.Blue, Pigments.Red, Pigments.Red];
+            line1.Cost = [Pigments.Blue, Pigments.Purple, Pigments.Red];
             line1.Effects = new EffectInfo[1];
             line1.Effects[0] = Effects.GenerateEffect(damage_entropy, 3, highlow);
             line1.AddIntentsToTarget(Targeting.Unit_AllOpponents, ["Misc_Hidden"]);
