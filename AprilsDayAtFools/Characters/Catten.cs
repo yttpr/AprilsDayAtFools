@@ -14,24 +14,30 @@ namespace AprilsDayAtFools
             ApplyEntropyEffect entropy = ScriptableObject.CreateInstance<ApplyEntropyEffect>();
             RemoveStatusEffectEffect rem_entropy = ScriptableObject.CreateInstance<RemoveStatusEffectEffect>();
             rem_entropy._status = Entropy.Object;
+            TriggerEntropyEffect trigger = ScriptableObject.CreateInstance<TriggerEntropyEffect>();
+            CasterStoredValueSetEffect set_liminal = ScriptableObject.CreateInstance<CasterStoredValueSetEffect>();
+            set_liminal._valueName = IDs.Liminal;
 
             PerformDoubleEffectPassiveAbility liminal = ScriptableObject.CreateInstance<PerformDoubleEffectPassiveAbility>();
-            liminal.name = "Liminal_12_PA";
-            liminal._passiveName = "Liminal (12)";
+            liminal.name = "Liminal_PA";
+            liminal._passiveName = "Liminal";
             liminal.m_PassiveID = "Liminal_PA";
             liminal.passiveIcon = ResourceLoader.LoadSprite("LiminalPassive.png");
-            liminal._characterDescription = "At the start of each turn, gain 12 Entropy.\nAt the end of each turn, lose all Entropy.";
-            liminal._enemyDescription = "On pausing, gain 1 Entropy.";
+            liminal._characterDescription = "Entropy on enemies does not trigger during the Player's turn.\nTrigger Entropy on all enemies on turn end.";
+            liminal._enemyDescription = "wont function properly";
             liminal._triggerOn = [TriggerCalls.OnTurnStart];
             liminal.conditions = [];
             liminal.doesPassiveTriggerInformationPanel = true;
-            liminal.effects = [Effects.GenerateEffect(entropy, 12, Slots.Self)];
+            liminal.effects = [Effects.GenerateEffect(set_liminal, 1, Slots.Self)];
             liminal._secondTriggerOn = [TriggerCalls.OnTurnFinished];
             liminal._secondPerformConditions = [];
             liminal._secondDoesPerformPopUp = true;
-            liminal._secondEffects = [Effects.GenerateEffect(rem_entropy, 1, Slots.Self)];
+            liminal._secondEffects = [
+                Effects.GenerateEffect(set_liminal, 0, Slots.Self),
+                Effects.GenerateEffect(trigger, 5, Targeting.Unit_AllOpponents)
+                ];
             liminal.AddToPassiveDatabase();
-            liminal.AddPassiveToGlossary("Liminal", "On pausing, gain a certain amount of Entropy.");
+            liminal.AddPassiveToGlossary("Liminal", "Entropy on enemies does not trigger during the Player's turn.\nTrigger Entropy on all enemies on turn end.");
 
             Character catten = new Character("Catten", "Catten_CH");
             catten.HealthColor = Pigments.Purple;
@@ -58,7 +64,6 @@ namespace AprilsDayAtFools
             catten.SetMenuCharacterAsFullDPS();
             catten.AddPassive(liminal);
 
-            TriggerEntropyEffect trigger = ScriptableObject.CreateInstance<TriggerEntropyEffect>();
             DamageIncreasedByStatusEffect entropydamage = ScriptableObject.CreateInstance<DamageIncreasedByStatusEffect>();
             entropydamage._Status = Entropy.StatusID;
             DamageAndEffectByExitEffect damage_entropy = ScriptableObject.CreateInstance<DamageAndEffectByExitEffect>();
@@ -68,7 +73,7 @@ namespace AprilsDayAtFools
             highlow.secondTargetting = Targetting.LowestEnemy;
 
             Ability interest1 = new Ability("Unit Interest", "Cat_Interest_1_A");
-            interest1.Description = "Trigger Entropy on all enemies.\nDistribute 8 Entropy between the Left, Right, and Opposing enemies.";
+            interest1.Description = "Trigger and hasten Entropy on all enemies.\nDistribute 8 Entropy between the Left, Right, and Opposing enemies.";
             interest1.AbilitySprite = ResourceLoader.LoadSprite("ability_interest.png");
             interest1.Cost = [Pigments.Blue, Pigments.Red];
             interest1.Effects = new EffectInfo[3];
@@ -82,25 +87,25 @@ namespace AprilsDayAtFools
 
             Ability interest2 = new Ability(interest1.ability, "Cat_Interest_2_A", interest1.Cost);
             interest2.Name = "Dozen Interest";
-            interest2.Description = "Trigger Entropy on all enemies.\nDistribute 11 Entropy between the Left, Right, and Opposing enemies.";
+            interest2.Description = "Trigger and hasten Entropy on all enemies.\nDistribute 11 Entropy between the Left, Right, and Opposing enemies.";
             interest2.Effects[2].entryVariable = 11;
             interest2.EffectIntents[1].intents[0] = Entropy.Intent_10_12;
 
             Ability interest3 = new Ability(interest2.ability, "Cat_Interest_3_A", interest1.Cost);
             interest3.Name = "Score Interest";
-            interest3.Description = "Trigger Entropy on all enemies.\nDistribute 14 Entropy between the Left, Right, and Opposing enemies.";
+            interest3.Description = "Trigger and hasten Entropy on all enemies.\nDistribute 14 Entropy between the Left, Right, and Opposing enemies.";
             interest3.Effects[2].entryVariable = 14;
             interest3.EffectIntents[1].intents[0] = Entropy.Intent_1_3;
 
             Ability interest4 = new Ability(interest3.ability, "Cat_Interest_4_A", interest1.Cost);
             interest4.Name = "Gross Interest";
-            interest4.Description = "Trigger Entropy on all enemies.\nDistribute 16 Entropy between the Left, Right, and Opposing enemies.";
+            interest4.Description = "Trigger and hasten Entropy on all enemies.\nDistribute 16 Entropy between the Left, Right, and Opposing enemies.";
             interest4.Effects[2].entryVariable = 16;
             interest4.EffectIntents[1].intents[0] = Entropy.Intent_4_6;
 
 
             Ability graph1 = new Ability("Linear Graph", "Cat_Graph_1_A");
-            graph1.Description = "Deal 4 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
+            graph1.Description = "Deal 4 damage to the Opposing enemy increased by their total Entropy.\nTrigger and hasten Entropy on the Opposing enemy.";
             graph1.AbilitySprite = ResourceLoader.LoadSprite("ability_graph.png");
             graph1.Cost = [Pigments.Blue, Pigments.Yellow, Pigments.Red];
             graph1.Effects = new EffectInfo[2];
@@ -112,18 +117,18 @@ namespace AprilsDayAtFools
 
             Ability graph2 = new Ability(graph1.ability, "Cat_Graph_2_A", graph1.Cost);
             graph2.Name = "Polynomial Graph";
-            graph2.Description = "Deal 6 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
+            graph2.Description = "Deal 6 damage to the Opposing enemy increased by their total Entropy.\nTrigger and hasten Entropy on the Opposing enemy.";
             graph2.Effects[0].entryVariable = 6;
 
             Ability graph3 = new Ability(graph2.ability, "Cat_Graph_3_A", graph1.Cost);
             graph3.Name = "Exponential Graph";
-            graph3.Description = "Deal 8 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
+            graph3.Description = "Deal 8 damage to the Opposing enemy increased by their total Entropy.\nTrigger and hasten Entropy on the Opposing enemy.";
             graph3.Effects[0].entryVariable = 8;
             graph3.EffectIntents[0].intents[1] = "Damage_7_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
             graph4.Name = "Factorial Graph";
-            graph4.Description = "Deal 10 damage to the Opposing enemy increased by their total Entropy.\nTrigger Entropy on the Opposing enemy.";
+            graph4.Description = "Deal 10 damage to the Opposing enemy increased by their total Entropy.\nTrigger and hasten Entropy on the Opposing enemy.";
             graph4.Effects[0].entryVariable = 10;
 
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");

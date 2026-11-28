@@ -46,5 +46,6 @@ namespace AprilsDayAtFools
         public static string Izide => "Izide_CH";
         public static string IzideDefault => "Izide_Default";
         public static string Depiction => "Depiction_PA";
+        public static string Liminal => "Liminal_PA";
     }
 }
