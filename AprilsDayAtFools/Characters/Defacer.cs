@@ -131,7 +131,7 @@ namespace AprilsDayAtFools
             mask1.Effects[1] = Effects.GenerateEffect(BasicEffects.Empty, 0, null);
             mask1.Effects[2] = Effects.GenerateEffect(range, 4, Targeting.Slot_SelfAndRight, BasicEffects.DidThat(true, 2));
             mask1.Effects[3] = Effects.GenerateEffect(heal, 4, Targeting.Slot_SelfAndRight, BasicEffects.DidThat(false, 3));
-            mask1.AddIntentsToTarget(Targeting.Slot_AllyRight, ["Misc"]);
+            mask1.AddIntentsToTarget(Targeting.Slot_AllyRight, [IntentType_GameIDs.Misc_State_Stand.ToString()]);
             mask1.AddIntentsToTarget(Targeting.Slot_SelfAndRight, ["Heal_1_4"]);
             mask1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Conversion_1_A").visuals;
             mask1.AnimationTarget = Targeting.Slot_AllyRight;
