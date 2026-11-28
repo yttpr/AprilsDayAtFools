@@ -23,11 +23,11 @@ namespace AprilsDayAtFools
             liminal._passiveName = "Liminal";
             liminal.m_PassiveID = "Liminal_PA";
             liminal.passiveIcon = ResourceLoader.LoadSprite("LiminalPassive.png");
-            liminal._characterDescription = "Entropy on enemies does not trigger during the Player's turn.\nTrigger Entropy on all enemies on turn end.";
+            liminal._characterDescription = "Entropy applied onto enemies won't trigger until the end of the turn.\nTrigger Entropy on all enemies on turn end.";
             liminal._enemyDescription = "wont function properly";
             liminal._triggerOn = [TriggerCalls.OnTurnStart];
             liminal.conditions = [];
-            liminal.doesPassiveTriggerInformationPanel = true;
+            liminal.doesPassiveTriggerInformationPanel = false;
             liminal.effects = [Effects.GenerateEffect(set_liminal, 1, Slots.Self)];
             liminal._secondTriggerOn = [TriggerCalls.OnTurnFinished];
             liminal._secondPerformConditions = [];
