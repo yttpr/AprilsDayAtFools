@@ -77,6 +77,7 @@ namespace AprilsDayAtFools
             Class1.PCall(MenuBlocker.Setup);
             Class1.PCall(FakeDamageHandler.Setup);
             Class1.PCall(LiminalLimitHook.Setup);
+            Class1.PCall(EntropyNoTriggerHook.Setup);
 
             Class1.PCall(Anesthetics.Add);
             Class1.PCall(Power.Add);
