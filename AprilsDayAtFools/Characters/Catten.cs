@@ -65,7 +65,7 @@ namespace AprilsDayAtFools
             interest1.AbilitySprite = ResourceLoader.LoadSprite("ability_interest.png");
             interest1.Cost = [Pigments.Red, Pigments.Blue];
             interest1.Effects = new EffectInfo[3];
-            interest1.Effects[0] = Effects.GenerateEffect(trigger, 1, Targeting.Unit_AllOpponents);
+            interest1.Effects[0] = Effects.GenerateEffect(trigger, 15, Targeting.Unit_AllOpponents);
             interest1.Effects[1] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cube", false, Slots.FrontLeftRight));
             interest1.Effects[2] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DistributeEntropyEffect>(), 8, Slots.FrontLeftRight);
             interest1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [IntentType_GameIDs.Misc_State_Sit.ToString()]);
@@ -95,7 +95,7 @@ namespace AprilsDayAtFools
             graph1.Cost = [Pigments.Blue, Pigments.Yellow, Pigments.Red];
             graph1.Effects = new EffectInfo[2];
             graph1.Effects[0] = Effects.GenerateEffect(entropydamage, 4, Slots.Front);
-            graph1.Effects[1] = Effects.GenerateEffect(trigger, 1, Slots.Front);
+            graph1.Effects[1] = Effects.GenerateEffect(trigger, 15, Slots.Front);
             graph1.AddIntentsToTarget(Slots.Front, ["Damage_3_6", "Misc_State_Sit"]);
             graph1.AnimationTarget = Slots.Front;
             graph1.Visuals = CustomVisuals.GetVisuals("Salt/Drill");
