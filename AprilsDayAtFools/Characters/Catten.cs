@@ -12,20 +12,26 @@ namespace AprilsDayAtFools
         public static void Add()
         {
             ApplyEntropyEffect entropy = ScriptableObject.CreateInstance<ApplyEntropyEffect>();
+            RemoveStatusEffectEffect rem_entropy = ScriptableObject.CreateInstance<RemoveStatusEffectEffect>();
+            rem_entropy._status = Entropy.Object;
 
-            PerformEffectPassiveAbility liminal = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
-            liminal.name = "Liminal_1_PA";
-            liminal._passiveName = "Liminal (1)";
+            PerformDoubleEffectPassiveAbility liminal = ScriptableObject.CreateInstance<PerformDoubleEffectPassiveAbility>();
+            liminal.name = "Liminal_12_PA";
+            liminal._passiveName = "Liminal (12)";
             liminal.m_PassiveID = "Liminal_PA";
             liminal.passiveIcon = ResourceLoader.LoadSprite("LiminalPassive.png");
-            liminal._characterDescription = "On pausing, gain 1 Entropy.";
+            liminal._characterDescription = "At the start of each turn, gain 12 Entropy.\nAt the end of each turn, lose all Entropy.";
             liminal._enemyDescription = "On pausing, gain 1 Entropy.";
-            liminal._triggerOn = [PauseHook.Trigger];
+            liminal._triggerOn = [TriggerCalls.OnTurnStart];
             liminal.conditions = [];
             liminal.doesPassiveTriggerInformationPanel = true;
-            liminal.effects = [Effects.GenerateEffect(entropy, 1, Slots.Self)];
+            liminal.effects = [Effects.GenerateEffect(entropy, 12, Slots.Self)];
+            liminal._secondTriggerOn = [TriggerCalls.OnTurnFinished];
+            liminal._secondPerformConditions = [];
+            liminal._secondDoesPerformPopUp = true;
+            liminal._secondEffects = [Effects.GenerateEffect(rem_entropy, 1, Slots.Self)];
             liminal.AddToPassiveDatabase();
-            //liminal.AddPassiveToGlossary("Liminal", "On pausing, gain a certain amount of Entropy.");
+            liminal.AddPassiveToGlossary("Liminal", "On pausing, gain a certain amount of Entropy.");
 
             Character catten = new Character("Catten", "Catten_CH");
             catten.HealthColor = Pigments.Purple;
@@ -50,6 +56,7 @@ namespace AprilsDayAtFools
             catten.MenuCharacterIsSecret = true;
             catten.MenuCharacterIgnoreRandom = false;
             catten.SetMenuCharacterAsFullDPS();
+            catten.AddPassive(liminal);
 
             TriggerEntropyEffect trigger = ScriptableObject.CreateInstance<TriggerEntropyEffect>();
             DamageIncreasedByStatusEffect entropydamage = ScriptableObject.CreateInstance<DamageIncreasedByStatusEffect>();
