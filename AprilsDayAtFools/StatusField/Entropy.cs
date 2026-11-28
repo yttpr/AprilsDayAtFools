@@ -115,19 +115,7 @@ namespace AprilsDayAtFools
         public override void OnTriggerAttached(StatusEffect_Holder holder, IStatusEffector caller)
         {
             (caller as IUnit).SimpleSetStoredValue(Entropy.Limit, 30);
-            bool startNow = true;
-            if (!caller.IsStatusEffectorCharacter)
-            {
-                foreach (CharacterCombat chara in CombatManager.Instance._stats.CharactersOnField.Values)
-                {
-                    if (chara.SimpleGetStoredValue(IDs.Liminal) > 0)
-                    {
-                        startNow = false;
-                        break;
-                    }
-                }
-            }
-            if (startNow) CombatManager.Instance.StartCoroutine(AddTurnsThread(caller));
+            CombatManager.Instance.StartCoroutine(AddTurnsThread(caller));
             CombatManager.Instance.AddObserver(holder.OnEventTriggered_01, Entropy.TriggerCall, caller);
         }
         public override void OnTriggerDettached(StatusEffect_Holder holder, IStatusEffector caller)
