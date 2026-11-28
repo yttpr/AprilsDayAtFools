@@ -20,8 +20,8 @@ namespace AprilsDayAtFools
 
             AttackAnimationOnCondition anims_on = ScriptableObject.CreateInstance<AttackAnimationOnCondition>();
             anims_on.Should = true;
-            AttackAnimationOnCondition anims_off = ScriptableObject.CreateInstance<AttackAnimationOnCondition>()
-                anims_off.Should = false;
+            AttackAnimationOnCondition anims_off = ScriptableObject.CreateInstance<AttackAnimationOnCondition>();
+            anims_off.Should = false;
 
             PerformEffectPassiveAbility liminal = ScriptableObject.CreateInstance<PerformEffectPassiveAbility>();
             liminal.name = "Liminal_3_PA";
