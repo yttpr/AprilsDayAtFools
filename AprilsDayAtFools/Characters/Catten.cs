@@ -144,7 +144,7 @@ namespace AprilsDayAtFools
 
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";
-            line4.Description = "Deal 3 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
+            line4.Description = "Deal 6 damage to the Highest and Lowest health enemies.\nInflict Entropy on both equal to the total damage dealt.";
             line4.Effects[0].entryVariable = 6;
 
             catten.AddLevelData(20, [interest1, line1, graph1]);
