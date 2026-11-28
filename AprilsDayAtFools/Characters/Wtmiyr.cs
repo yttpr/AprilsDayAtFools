@@ -50,7 +50,7 @@ namespace AprilsDayAtFools
             clash1.Effects[0] = Effects.GenerateEffect(clashdamage, 18, Slots.Front);
             clash1.Effects[1] = Effects.GenerateEffect(ChanageValueByPreviousEffect.Create(IDs.Clash, true));
             clash1.AddIntentsToTarget(Slots.Front, ["Damage_16_20"]);
-            clash1.AddIntentsToTarget(Slots.Self, ["Misc"]);
+            clash1.AddIntentsToTarget(Slots.Self, [IntentType_GameIDs.Misc_State_Sit.ToString()]);
             clash1.Visuals = CustomVisuals.GetVisuals("Salt/Cannon");
             clash1.AnimationTarget = Slots.Front;
             clash1.UnitStoreData = UnitStoreData.GetCustom_UnitStoreData(IDs.Clash);
@@ -119,7 +119,7 @@ namespace AprilsDayAtFools
             ewlau1.Effects = new EffectInfo[2];
             ewlau1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<FakeDamageEffect>(), 2, Slots.Self);
             ewlau1.Effects[1] = Effects.GenerateEffect(ewlaueffect);
-            ewlau1.AddIntentsToTarget(Slots.Self, ["Damage_1_2", "Misc"]);
+            ewlau1.AddIntentsToTarget(Slots.Self, ["Damage_1_2", IntentType_GameIDs.Misc_State_Stand.ToString()]);
             ewlau1.Visuals = CustomVisuals.GetVisuals("Salt/Think");
             ewlau1.AnimationTarget = Slots.Self;
             ewlau1.UnitStoreData = UnitStoreData.GetCustom_UnitStoreData(IDs.Ewlau);
