@@ -433,6 +433,7 @@
 	  <None Remove="Sprites\Characters\Saea\SaeaFront.png" />
 	  <None Remove="Sprites\Characters\Saea\SaeaLock.png" />
 	  <None Remove="Sprites\Characters\Saea\SaeaMenu.png" />
+	  <None Remove="Sprites\Characters\Saea\SaeaSmall.png" />
 	  <None Remove="Sprites\Characters\Saea\SaeaWorld.png" />
 	  <None Remove="Sprites\Characters\Saline\SalineBack.png" />
 	  <None Remove="Sprites\Characters\Saline\SalineFront.png" />
@@ -685,6 +686,7 @@
 	  <EmbeddedResource Include="Sprites\Achievements\witness_qualia.png" />
 	  <EmbeddedResource Include="Sprites\Achievements\witness_snail.png" />
 	  <EmbeddedResource Include="Sprites\Characters\Catten\CattenSubWorld.png" />
+	  <EmbeddedResource Include="Sprites\Characters\Saea\SaeaSmall.png" />
 	  <EmbeddedResource Include="Sprites\Enemies\ImmortalIcon.png" />
 	  <EmbeddedResource Include="Sprites\Enemies\ImmortalWorld.png" />
 	  <EmbeddedResource Include="Sprites\Enemies\SirenheadIcon.png" />

@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace AprilsDayAtFools
 {
-    [BepInPlugin("AprilsFoolsDay.Joyce", "Aprils' Day at Fools", "1.4.13.3")]//next tweak would be 1.4.14
-    [BepInDependency("BrutalOrchestra.BrutalAPI", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin("AprilsFoolsDay.Joyce", "Aprils' Day at Fools", "1.4.13.4")]//next tweak would be 1.4.14
+    [BepInDependency("BrutalOrchestra.BrutalAPI", BepInDependency.DependencyFlags.HardDependency)]//last was 1.4.13.3
     public class Joyce : BaseUnityPlugin
     {
         public static AssetBundle Assets;
@@ -78,6 +78,7 @@ namespace AprilsDayAtFools
             Class1.PCall(FakeDamageHandler.Setup);
             Class1.PCall(LiminalLimitHook.Setup);
             Class1.PCall(EntropyNoTriggerHook.Setup);
+            Class1.PCall(SaeaHandler.Setup);
 
             Class1.PCall(Anesthetics.Add);
             Class1.PCall(Power.Add);

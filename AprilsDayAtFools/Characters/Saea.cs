@@ -37,7 +37,7 @@ namespace AprilsDayAtFools
             saea.UsesAllAbilities = false;
             saea.MovesOnOverworld = true;
             saea.Animator = LoadedAssetsHandler.GetCharacter("Rotcore_CH").characterAnimator;
-            saea.FrontSprite = ResourceLoader.LoadSprite("SaeaFront.png");
+            saea.FrontSprite = ResourceLoader.LoadSprite("SaeaSmall.png");
             saea.BackSprite = ResourceLoader.LoadSprite("SaeaBack.png");
             saea.OverworldSprite = ResourceLoader.LoadSprite("SaeaWorld.png", new Vector2(0.5f, 0f));
             //extra sprites
