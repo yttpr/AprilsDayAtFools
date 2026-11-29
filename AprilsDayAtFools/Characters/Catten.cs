@@ -86,7 +86,7 @@ namespace AprilsDayAtFools
             interest1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DistributeEntropyEffect>(), 8, Slots.FrontLeftRight);
             interest1.Effects[2] = Effects.GenerateEffect(entropy, 3, Slots.Self, BasicEffects.DidThat(false, 2));
             interest1.Effects[3] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cube", false, Slots.Self), 0, null, anims_on);
-            interest1.Effects[4] = Effects.GenerateEffect(trigger, 15, Targeting.Unit_AllOpponents, anims_on);
+            interest1.Effects[4] = Effects.GenerateEffect(trigger, 5, Targeting.Unit_AllOpponents, anims_on);
             interest1.AddIntentsToTarget(Slots.FrontLeftRight, [Entropy.Intent_7_9]);
             interest1.AddIntentsToTarget(Slots.Self, [Entropy.Intent_1_3]);
             interest1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [IntentType_GameIDs.Misc_State_Sit.ToString()]);
