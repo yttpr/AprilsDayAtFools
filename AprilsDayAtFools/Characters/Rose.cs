@@ -101,10 +101,12 @@ namespace AprilsDayAtFools
             Ability muti3 = new Ability(muti2.ability, "Rose_Muti_3_A", muti1.Cost);
             muti3.Name = "Deliberate Mutilation";
             muti3.Description = "Deal 5 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
+            muti3.Effects[0].entryVariable = 5;
 
             Ability muti4 = new Ability(muti3.ability, "Rose_Muti_4_A", muti1.Cost);
             muti4.Name = "Artistic Mutilation";
             muti4.Description = "Deal 6 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
+            muti4.Effects[0].entryVariable = 6;
 
             Ability bodies1 = new Ability("Snapping Tendons", "Rose_Bodies_1_A");
             bodies1.Description = "Deal 7 damage to the Opposing enemy.\nIf this ability doesn't kill, gain 3 Power.";
