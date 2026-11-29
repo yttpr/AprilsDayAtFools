@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace AprilsDayAtFools
 {
-    [BepInPlugin("AprilsFoolsDay.Joyce", "Aprils' Day at Fools", "1.4.13.4")]//next tweak would be 1.4.14
-    [BepInDependency("BrutalOrchestra.BrutalAPI", BepInDependency.DependencyFlags.HardDependency)]//last was 1.4.13.3
+    [BepInPlugin("AprilsFoolsDay.Joyce", "Aprils' Day at Fools", "1.4.13.5")]//next tweak would be 1.4.14
+    [BepInDependency("BrutalOrchestra.BrutalAPI", BepInDependency.DependencyFlags.HardDependency)]//last was 1.4.13.4
     public class Joyce : BaseUnityPlugin
     {
         public static AssetBundle Assets;
