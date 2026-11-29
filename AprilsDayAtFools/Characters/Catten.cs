@@ -78,36 +78,36 @@ namespace AprilsDayAtFools
             hasEntropy._status = Entropy.Object;
 
             Ability interest1 = new Ability("Unit Interest", "Cat_Interest_1_A");
-            interest1.Description = "Distribute 8 Entropy between the Left, Right, and Opposing enemies. Gain 3 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
+            interest1.Description = "Distribute 8 Entropy between the Left, Right, and Opposing enemies. Gain 5 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
             interest1.AbilitySprite = ResourceLoader.LoadSprite("ability_interest.png");
             interest1.Cost = [Pigments.Blue, Pigments.Red];
             interest1.Effects = new EffectInfo[5];
             interest1.Effects[0] = Effects.GenerateEffect(hasEntropy, 1, Slots.FrontLeftRight);
             interest1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DistributeEntropyEffect>(), 8, Slots.FrontLeftRight);
-            interest1.Effects[2] = Effects.GenerateEffect(entropy, 3, Slots.Self, BasicEffects.DidThat(false, 2));
+            interest1.Effects[2] = Effects.GenerateEffect(entropy, 5, Slots.Self, BasicEffects.DidThat(false, 2));
             interest1.Effects[3] = Effects.GenerateEffect(BasicEffects.GetVisuals("Salt/Cube", false, Slots.Self), 0, null, anims_on);
-            interest1.Effects[4] = Effects.GenerateEffect(trigger, 5, Targeting.Unit_AllOpponents, anims_on);
+            interest1.Effects[4] = Effects.GenerateEffect(trigger, 3, Targeting.Unit_AllOpponents, anims_on);
             interest1.AddIntentsToTarget(Slots.FrontLeftRight, [Entropy.Intent_7_9]);
-            interest1.AddIntentsToTarget(Slots.Self, [Entropy.Intent_1_3]);
+            interest1.AddIntentsToTarget(Slots.Self, [Entropy.Intent_4_6]);
             interest1.AddIntentsToTarget(Targeting.Unit_AllOpponents, [IntentType_GameIDs.Misc_State_Sit.ToString()]);
             interest1.AnimationTarget = Slots.FrontLeftRight;
             interest1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Purify_1_A").visuals;
 
             Ability interest2 = new Ability(interest1.ability, "Cat_Interest_2_A", interest1.Cost);
             interest2.Name = "Dozen Interest";
-            interest2.Description = "Distribute 11 Entropy between the Left, Right, and Opposing enemies. Gain 3 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
+            interest2.Description = "Distribute 11 Entropy between the Left, Right, and Opposing enemies. Gain 5 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
             interest2.Effects[1].entryVariable = 11;
             interest2.EffectIntents[1].intents[0] = Entropy.Intent_10_12;
 
             Ability interest3 = new Ability(interest2.ability, "Cat_Interest_3_A", interest1.Cost);
             interest3.Name = "Score Interest";
-            interest3.Description = "Distribute 14 Entropy between the Left, Right, and Opposing enemies. Gain 3 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
+            interest3.Description = "Distribute 14 Entropy between the Left, Right, and Opposing enemies. Gain 5 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
             interest3.Effects[1].entryVariable = 14;
             interest3.EffectIntents[1].intents[0] = Entropy.Intent_1_3;
 
             Ability interest4 = new Ability(interest3.ability, "Cat_Interest_4_A", interest1.Cost);
             interest4.Name = "Gross Interest";
-            interest4.Description = "Distribute 16 Entropy between the Left, Right, and Opposing enemies. Gain 3 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
+            interest4.Description = "Distribute 16 Entropy between the Left, Right, and Opposing enemies. Gain 5 Entropy if any of them didn't already have Entropy.\nTrigger and hasten Entropy on all enemies if Attack Animations are on.";
             interest4.Effects[1].entryVariable = 16;
             interest4.EffectIntents[1].intents[0] = Entropy.Intent_4_6;
 
@@ -117,14 +117,14 @@ namespace AprilsDayAtFools
             neg_up._increasePositives = false;
 
             Ability graph1 = new Ability("Linear Graph", "Cat_Graph_1_A");
-            graph1.Description = "Deal 5 damage and inflict 5 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 2 if Attack Animations are on.\nGain 4 Entropy.";
+            graph1.Description = "Deal 5 damage and inflict 5 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 2 if Attack Animations are on.\nGain 6 Entropy.";
             graph1.AbilitySprite = ResourceLoader.LoadSprite("ability_graph.png");
             graph1.Cost = [Pigments.Blue, Pigments.Yellow, Pigments.Red];
             graph1.Effects = new EffectInfo[4];
             graph1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<DamageEffect>(), 5, Slots.LeftRight);
             graph1.Effects[1] = Effects.GenerateEffect(entropy, 5, Slots.LeftRight);
             graph1.Effects[2] = Effects.GenerateEffect(neg_up, 2, Slots.LeftRight, anims_on);
-            graph1.Effects[3] = Effects.GenerateEffect(entropy, 4, Slots.Self);
+            graph1.Effects[3] = Effects.GenerateEffect(entropy, 6, Slots.Self);
             graph1.AddIntentsToTarget(Slots.LeftRight, ["Damage_3_6", Entropy.Intent_4_6, "Misc"]);
             graph1.AddIntentsToTarget(Slots.Self, [Entropy.Intent_4_6]);
             graph1.AnimationTarget = Slots.LeftRight;
@@ -132,26 +132,22 @@ namespace AprilsDayAtFools
 
             Ability graph2 = new Ability(graph1.ability, "Cat_Graph_2_A", graph1.Cost);
             graph2.Name = "Polynomial Graph";
-            graph2.Description = "Deal 6 damage and inflict 5 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 3 if Attack Animations are on.\nGain 5 Entropy.";
+            graph2.Description = "Deal 6 damage and inflict 5 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 3 if Attack Animations are on.\nGain 6 Entropy.";
             graph2.Effects[0].entryVariable = 6;
             graph2.Effects[2].entryVariable = 3;
-            graph2.Effects[3].entryVariable = 5;
 
             Ability graph3 = new Ability(graph2.ability, "Cat_Graph_3_A", graph1.Cost);
             graph3.Name = "Exponential Graph";
             graph3.Description = "Deal 8 damage and inflict 6 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 3 if Attack Animations are on.\nGain 6 Entropy.";
             graph3.Effects[0].entryVariable = 8;
             graph3.Effects[1].entryVariable = 6;
-            graph3.Effects[3].entryVariable = 6;
             graph3.EffectIntents[0].intents[0] = "Damage_7_10";
 
             Ability graph4 = new Ability(graph3.ability, "Cat_Graph_4_A", graph1.Cost);
             graph4.Name = "Factorial Graph";
-            graph4.Description = "Deal 9 damage and inflict 6 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 4 if Attack Animations are on.\nGain 7 Entropy.";
+            graph4.Description = "Deal 9 damage and inflict 6 Entropy on the Left and Right enemies.\nIncrease their Negative Status Effects by 4 if Attack Animations are on.\nGain 6 Entropy.";
             graph4.Effects[0].entryVariable = 9;
             graph4.Effects[2].entryVariable = 4;
-            graph4.Effects[3].entryVariable = 7;
-            graph4.EffectIntents[1].intents[0] = Entropy.Intent_7_9;
 
             Ability line1 = new Ability("Line Shape", "Cat_Line_1_A");
             line1.Description = "Deal 3 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 6 Entropy; 9 instead if Attack Animations are off.";
@@ -169,27 +165,20 @@ namespace AprilsDayAtFools
 
             Ability line2 = new Ability(line1.ability, "Cat_Line_2_A", line1.Cost);
             line2.Name = "Line Weight";
-            line2.Description = "Deal 4 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 7 Entropy; 10 instead if Attack Animations are off.";
+            line2.Description = "Deal 4 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 6 Entropy; 9 instead if Attack Animations are off.";
             line2.Effects[0].entryVariable = 4;
             line2.EffectIntents[1].intents[1] = Entropy.Intent_7_9;
-            line2.Effects[1].entryVariable = 7;
-            line2.Effects[2].entryVariable = 10;
-            line2.EffectIntents[2].intents[0] = Entropy.Intent_10_12;
 
             Ability line3 = new Ability(line2.ability, "Cat_Line_3_A", line1.Cost);
             line3.Name = "Line Gesture";
-            line3.Description = "Deal 5 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 8 Entropy; 11 instead if Attack Animations are off.";
+            line3.Description = "Deal 5 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 6 Entropy; 9 instead if Attack Animations are off.";
             line3.Effects[0].entryVariable = 5;
             line3.EffectIntents[1].intents[1] = Entropy.Intent_10_12;
-            line3.Effects[1].entryVariable = 8;
-            line3.Effects[2].entryVariable = 11;
 
             Ability line4 = new Ability(line3.ability, "Cat_Line_4_A", line1.Cost);
             line4.Name = "Line Contour";
-            line4.Description = "Deal 6 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 9 Entropy; 12 instead if Attack Animations are off.";
+            line4.Description = "Deal 6 damage to the Highest and Lowest health enemies. Inflict Entropy on both equal to the total damage dealt.\nGain 6 Entropy; 9 instead if Attack Animations are off.";
             line4.Effects[0].entryVariable = 6;
-            line4.Effects[1].entryVariable = 9;
-            line4.Effects[2].entryVariable = 12;
 
             catten.AddLevelData(20, [interest1, line1, graph1]);
             catten.AddLevelData(22, [interest2, line2, graph2]);
