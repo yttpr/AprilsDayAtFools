@@ -78,37 +78,34 @@ namespace AprilsDayAtFools
             DoubleTargetting doubleFront = ScriptableObject.CreateInstance<DoubleTargetting>();
             doubleFront.firstTargetting = Slots.Front;
             doubleFront.secondTargetting = Slots.Front;
+            RemoveStatusEffectEffect rem_power = ScriptableObject.CreateInstance<RemoveStatusEffectEffect>();
+            rem_power._status = Power.Object;
+            Intents.CreateAndAddCustom_Basic_IntentToPool("Rem_Status_Power", ResourceLoader.LoadSprite("Power"), Intents.GetInGame_IntentInfo(IntentType_GameIDs.Rem_Status_Ruptured)._color);
             Ability muti1 = new Ability("Messy Mutilation", "Rose_Muti_1_A");
-            muti1.Description = "Deal 2 damage to the Opposing enemy twice, refreshing this party member's ability usage if this kills.\nGain 2 Power.";
+            muti1.Description = "Deal 3 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
             muti1.AbilitySprite = ResourceLoader.LoadSprite("ability_mutilate.png");
             muti1.Cost = [Pigments.Red, Pigments.Yellow];
-            muti1.Effects = new EffectInfo[3];
-            muti1.Effects[0] = Effects.GenerateEffect(returnkill, 2, doubleFront);
-            muti1.Effects[1] = Effects.GenerateEffect(refresh, 1, Slots.Self, BasicEffects.DidThat(true));
-            muti1.Effects[2] = cleave1.Effects[6];
-            muti1.AddIntentsToTarget(Slots.Front, ["Damage_1_2", "Damage_1_2"]);
-            muti1.AddIntentsToTarget(Slots.Self, ["Misc_Additional", Power.Intent]);
+            muti1.Effects = new EffectInfo[2];
+            muti1.Effects[0] = Effects.GenerateEffect(returnkill, 3, doubleFront);
+            muti1.Effects[1] = Effects.GenerateEffect(rem_power, 1, Slots.Self, BasicEffects.DidThat(true));
+            muti1.AddIntentsToTarget(Slots.Front, ["Damage_3_6", "Damage_3_6"]);
+            muti1.AddIntentsToTarget(Slots.Self, ["Rem_Status_Power"]);
             muti1.Visuals = LoadedAssetsHandler.GetCharacterAbility("Cacophony_1_A").visuals;
             muti1.AnimationTarget = Slots.Front;
 
             Ability muti2 = new Ability(muti1.ability, "Rose_Muti_2_A", muti1.Cost);
             muti2.Name = "Violent Mutilation";
-            muti2.Description = "Deal 3 damage to the Opposing enemy twice, refreshing this party member's ability usage if this kills.\nGain 2 Power.";
-            muti2.Effects[0].entryVariable = 3;
-            muti2.EffectIntents[0].intents[0] = "Damage_3_6";
-            muti2.EffectIntents[0].intents[1] = "Damage_3_6";
+            muti2.Description = "Deal 4 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
+            muti2.Effects[0].entryVariable = 4;
 
             Ability muti3 = new Ability(muti2.ability, "Rose_Muti_3_A", muti1.Cost);
             muti3.Name = "Deliberate Mutilation";
-            muti3.Description = "Deal 4 damage to the Opposing enemy twice, refreshing this party member's ability usage if this kills.\nGain 2 Power.";
-            muti3.Effects[0].entryVariable = 4;
+            muti3.Description = "Deal 5 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
 
             Ability muti4 = new Ability(muti3.ability, "Rose_Muti_4_A", muti1.Cost);
             muti4.Name = "Artistic Mutilation";
-            muti4.Description = "Deal 5 damage to the Opposing enemy twice, refreshing this party member's ability usage if this kills.\nGain 2 Power.";
-            muti4.Effects[0].entryVariable = 5;
+            muti4.Description = "Deal 6 damage to the Opposing enemy twice.\nRemove all Power from this party member if it kills.";
 
-            Intents.CreateAndAddCustom_Basic_IntentToPool("Rem_Status_Power", ResourceLoader.LoadSprite("Power"), Intents.GetInGame_IntentInfo(IntentType_GameIDs.Rem_Status_Ruptured)._color);
             Ability bodies1 = new Ability("Snapping Tendons", "Rose_Bodies_1_A");
             bodies1.Description = "Deal 7 damage to the Opposing enemy.\nIf this ability doesn't kill, gain 3 Power.";
             bodies1.AbilitySprite = ResourceLoader.LoadSprite("ability_bodies.png");
