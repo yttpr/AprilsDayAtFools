@@ -167,7 +167,7 @@ namespace AprilsDayAtFools
             ori1.Effects[0] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ResurrectEffect>(), 3, left_loop);
             ori1.Effects[1] = Effects.GenerateEffect(ScriptableObject.CreateInstance<ApplyShieldSlotEffect>(), 4, Targeting.Slot_SelfAndLeft, BasicEffects.DidThat(false, 1));
             ori1.Effects[2] = Effects.GenerateEffect(act1, 1, left_loop, BasicEffects.DidThat(false, 2));
-            ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect", Karma.Intent]);
+            ori1.AddIntentsToTarget(left_loop, ["Other_Resurrect"]);
             ori1.AddIntentsToTarget(Targeting.Slot_SelfAndLeft, ["Field_Shield"]);
             ori1.AddIntentsToTarget(left_loop, ["Claim_A"]);
             ori1.Visuals = CustomVisuals.GetVisuals("Salt/Insta/Shatter");
